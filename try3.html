@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 1 | W.D. Gann Intraday Foundation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --navy: #061d30;
+        --navy2: #102c43;
+        --orange: #f45b08;
+        --gold: #e9b66e;
+        --heading: #102a45;
+        --text: #536b82;
+        --muted: #8495a9;
+        --border: #e6ebf1;
+        --light: #f5f7fa;
+        --white: #fff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: #f3f6fa;
+      }
+
+      .course-section {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
+        background: #f3f6fa;
+      }
+
+      .course-section:before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 780px;
+        z-index: -2;
+        background:
+          radial-gradient(
+            ellipse at 95% 5%,
+            rgb(184 66 13 / 10%),
+            transparent 30%
+          ),
+          radial-gradient(
+            ellipse at 10% 75%,
+            rgb(0 100 145 / 31%),
+            transparent 38%
+          ),
+          linear-gradient(90deg, rgb(0 14 36), rgb(0 0 0));
+      }
+
+      .course-section:after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 850px;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 55px 55px;
+      }
+
+      .course-container {
+        max-width: 1260px;
+        width: calc(100% - 48px);
+        margin: auto;
+        padding: 95px 0 80px;
+      }
+
+      .course-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .course-left {
+        min-width: 0;
+      }
+
+      /* HERO */
+
+      .course-hero {
+        color: white;
+        padding: 15px 0 38px;
+      }
+
+      .course-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #f5bd7b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 21px;
+      }
+
+      .course-kicker:before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: var(--orange);
+      }
+
+      .course-title {
+        max-width: 850px;
+        color: #fff;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(38px, 4.4vw, 54px);
+        line-height: 1.19;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+      }
+
+      .course-title span {
+        color: var(--gold);
+      }
+
+      .course-description {
+        max-width: 800px;
+        color: #c2d2e0;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+
+      .course-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 34px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding-right: 12px;
+      }
+
+      .meta-item:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .meta-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: #f5bd7b;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .meta-label {
+        display: block;
+        color: #9fb3c6;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+
+      .meta-value {
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      /* STATISTICS */
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 29px;
+        padding: 22px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .stat {
+        text-align: center;
+        padding: 3px 8px;
+      }
+
+      .stat:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .stat-value {
+        display: block;
+        color: #edc58d;
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        display: block;
+        color: #b7c8d8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+        text-transform: uppercase;
+        margin-top: 7px;
+      }
+
+      /* WHITE CONTENT */
+
+      .course-content {
+        padding: 34px 35px;
+        background: #fff;
+        border: 1px solid #e0e7ee;
+        border-radius: 17px;
+        box-shadow: 0 12px 45px rgba(20, 40, 70, 0.05);
+      }
+
+      .section-heading {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 29px;
+        line-height: 1.35;
+        margin-bottom: 14px;
+      }
+
+      .section-description {
+        color: #61768b;
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      /* EXECUTIVE HIGHLIGHTS */
+
+      .highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 21px;
+      }
+
+      .highlight-card {
+        padding: 17px;
+        border: 1px solid #e8edf2;
+        border-radius: 11px;
+        background: #fff;
+        transition: 0.25s ease;
+      }
+
+      .highlight-card:hover {
+        border-color: #efc39d;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(20, 40, 70, 0.05);
+      }
+
+      .highlight-card h3 {
+        color: var(--heading);
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+
+      .highlight-card p {
+        color: #708196;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* LEARNING PATHWAY */
+
+      .pathway {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+        margin-top: 20px;
+      }
+
+      .path-card {
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fafbfd;
+      }
+
+      .path-card.active {
+        background: #fff9f3;
+        border-color: #f0c6a5;
+      }
+
+      .path-label {
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        margin-bottom: 10px;
+      }
+
+      .path-card h3 {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        line-height: 1.45;
+        margin-bottom: 10px;
+      }
+
+      .path-card p {
+        color: #687c90;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .path-tag {
+        display: inline-block;
+        margin-top: 13px;
+        padding: 6px 9px;
+        border-radius: 5px;
+        background: #fff0e7;
+        color: #d95a15;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* GLOBAL MARKETS */
+
+      .market-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .market-card {
+        display: flex;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+
+      .market-card h3 {
+        color: var(--heading);
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .market-card p {
+        color: #75869a;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      /* SESSION ACCORDION */
+
+      .session-list {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 20px;
+      }
+
+      .session-item {
+        border: 1px solid #e6ebf1;
+        border-radius: 11px;
+        background: #fff;
+        overflow: hidden;
+        transition: 0.25s ease;
+      }
+
+      .session-item:hover,
+      .session-item[open] {
+        border-color: #edc09a;
+        box-shadow: 0 5px 18px rgba(20, 40, 70, 0.045);
+      }
+
+      .session-summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 17px 18px;
+        cursor: pointer;
+      }
+
+      .session-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .session-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+      }
+
+      .session-number {
+        width: 37px;
+        height: 37px;
+        flex: 0 0 37px;
+        display: grid;
+        place-items: center;
+        background: #fff1e9;
+        color: var(--orange);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .session-title {
+        color: var(--heading);
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.6;
+      }
+
+      .session-arrow {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3f6f9;
+        color: #637991;
+        font-size: 10px;
+        transition: 0.25s;
+      }
+
+      .session-item[open] .session-arrow {
+        transform: rotate(180deg);
+        background: #fff0e7;
+        color: var(--orange);
+      }
+
+      .session-description {
+        padding: 0 25px 19px 68px;
+        color: #64798e;
+        font-size: 14px;
+        line-height: 1.9;
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* MENTOR */
+
+      .mentor-box {
+        display: flex;
+        gap: 17px;
+        align-items: flex-start;
+        padding: 20px;
+        background: #f7f9fb;
+        border: 1px solid #e7edf2;
+        border-radius: 12px;
+      }
+
+      .mentor-box h3 {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        margin-bottom: 8px;
+      }
+
+      .mentor-box p {
+        color: #718397;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .mentor-note {
+        padding-top: 22px;
+        margin-top: 25px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        line-height: 1.9;
+        color: #7c8da0;
+      }
+
+      .mentor-note strong {
+        color: var(--heading);
+      }
+
+      /* SIDEBAR */
+
+      /* STICKY COURSE SIDEBAR */
+      .course-right {
+        position: sticky;
+        top: 150px;
+        align-self: start;
+        z-index: 5;
+        transition: top 0.3s ease;
+      }
+
+      .course-right.is-sticky {
+        top: 50px;
+      }
+
+      /* Disable sticky on tablet and mobile */
+      @media (max-width: 850px) {
+        .course-right {
+          position: relative;
+          top: auto !important;
+        }
+      }
+
+      .course-card {
+        padding: 17px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e2e8ef;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+      }
+
+      .course-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 205px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #061521;
+      }
+
+      .course-image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.4s;
+      }
+
+      .course-image-wrapper:hover .course-image {
+        transform: scale(1.04);
+      }
+
+      .course-image-label {
+        position: absolute;
+        bottom: 11px;
+        left: 11px;
+        padding: 7px 10px;
+        background: rgba(3, 26, 45, 0.88);
+        color: white;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .card-content {
+        padding: 19px 3px 3px;
+      }
+
+      .card-kicker {
+        color: var(--orange);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .card-title {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        margin-bottom: 16px;
+      }
+
+      .price-label {
+        color: #8796a8;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .course-price {
+        color: var(--heading);
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-top: 5px;
+      }
+
+      .course-price span {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      .price-note {
+        color: #8494a7;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      .card-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 17px 0 7px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 0;
+        border-bottom: 1px solid #edf0f4;
+      }
+
+      .detail-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .detail-icon {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+        display: grid;
+        place-items: center;
+        color: var(--orange);
+        background: #fff1e9;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .detail-label {
+        color: #8191a5;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .detail-value {
+        color: var(--heading);
+        font-size: 13px;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .course-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 51px;
+        padding: 0 16px;
+        margin-top: 17px;
+        border-radius: 8px;
+        background: linear-gradient(110deg, #fa650d, #e94d00);
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 9px 23px rgba(244, 91, 8, 0.22);
+        transition: 0.25s;
+      }
+
+      .course-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 13px 27px rgba(244, 91, 8, 0.3);
+      }
+
+      .button-text {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .button-icon {
+        font-size: 14px;
+      }
+
+      .card-footer {
+        margin-top: 13px;
+        text-align: center;
+        color: #8b9aab;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1050px) {
+        .course-layout {
+          grid-template-columns: minmax(0, 1fr) 315px;
+          gap: 22px;
+        }
+
+        .course-container {
+          width: calc(100% - 40px);
+        }
+        .course-card {
+          padding: 14px;
+        }
+        .course-image-wrapper {
+          height: 175px;
+        }
+        .course-content {
+          padding: 29px 24px;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .course-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .course-right {
+          position: relative;
+          top: auto !important;
+          grid-row: 2;
+          width: 100%;
+        }
+
+        .course-card {
+          max-width: 480px;
+          margin: auto;
+          padding: 17px;
+        }
+
+        .course-image-wrapper {
+          height: 230px;
+        }
+        .course-section:before {
+          height: 1050px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .course-container {
+          width: calc(100% - 30px);
+          padding: 45px 0 40px;
+        }
+
+        .course-title {
+          font-size: 34px;
+          letter-spacing: -0.5px;
+        }
+
+        .course-description {
+          font-size: 15px;
+        }
+
+        .course-meta {
+          grid-template-columns: 1fr;
+          gap: 13px;
+          margin-top: 25px;
+          padding-top: 20px;
+        }
+
+        .meta-item {
+          border-right: 0 !important;
+          padding: 0;
+        }
+
+        .stats-strip {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px 0;
+          padding: 18px 8px;
+        }
+
+        .stat:nth-child(2) {
+          border-right: 0;
+        }
+
+        .stat:nth-child(1),
+        .stat:nth-child(2) {
+          padding-bottom: 13px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .stat-value {
+          font-size: 26px;
+        }
+
+        .course-content {
+          padding: 24px 17px;
+          border-radius: 13px;
+        }
+
+        .section-heading {
+          font-size: 24px;
+        }
+
+        .highlight-grid,
+        .pathway,
+        .market-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .session-summary {
+          padding: 14px 12px;
+          gap: 8px;
+        }
+
+        .session-left {
+          gap: 10px;
+        }
+        .session-number {
+          width: 33px;
+          height: 33px;
+          flex-basis: 33px;
+        }
+        .session-title {
+          font-size: 14px;
+        }
+
+        .session-description {
+          padding: 0 14px 17px 55px;
+          font-size: 13px;
+        }
+
+        .mentor-box {
+          padding: 15px;
+        }
+        .course-image-wrapper {
+          height: 190px;
+        }
+        .course-price {
+          font-size: 33px;
+        }
+      }
+
+      /* MAIN CONTENT ACCORDIONS */
+
+      .content-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .content-dropdown {
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .content-dropdown:hover,
+      .content-dropdown[open] {
+        border-color: #e9c29f;
+        box-shadow: 0 5px 18px rgba(20, 40, 70, 0.045);
+      }
+
+      .content-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px 20px;
+        cursor: pointer;
+        min-height: 70px;
+      }
+
+      .content-dropdown > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .dropdown-number {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        background: #fff2eb;
+        color: #f45b08;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .dropdown-title {
+        flex: 1;
+        color: #102a45;
+        font-size: 17px;
+        line-height: 1.5;
+        font-weight: 800;
+      }
+
+      .dropdown-arrow {
+        width: 31px;
+        height: 31px;
+        flex: 0 0 31px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3f6f9;
+        color: #627991;
+        font-size: 11px;
+        transition: 0.25s;
+      }
+
+      .content-dropdown[open] > summary .dropdown-arrow {
+        transform: rotate(180deg);
+        background: #fff2eb;
+        color: #f45b08;
+      }
+
+      .dropdown-body {
+        padding: 5px 22px 24px 70px;
+        animation: dropdownReveal 0.25s ease;
+      }
+
+      @keyframes dropdownReveal {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* NESTED SESSION ACCORDIONS */
+
+      .dropdown-body .session-list {
+        margin-top: 10px;
+      }
+
+      .dropdown-body .session-item {
+        border-radius: 9px;
+      }
+
+      .dropdown-body .session-summary {
+        padding: 15px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 600px) {
+        .content-dropdown > summary {
+          padding: 14px 12px;
+          gap: 10px;
+          min-height: 62px;
+        }
+
+        .dropdown-number {
+          width: 33px;
+          height: 33px;
+          flex-basis: 33px;
+          font-size: 11px;
+        }
+
+        .dropdown-title {
+          font-size: 14px;
+        }
+
+        .dropdown-body {
+          padding: 4px 14px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="course-section">
+      <div class="course-container">
+        <div class="course-layout">
+          <!-- LEFT CONTENT -->
+
+          <main class="course-left">
+            <!-- HERO -->
+
+            <header class="course-hero">
+              <div class="course-kicker">Tier 1 · Foundation Program</div>
+
+              <h1 class="course-title">
+                W.D. Gann Fast-Track
+                <span>Intraday Foundation Program™</span>
+              </h1>
+
+              <p class="course-description">
+                Decode the foundational principles of W.D. Gann, Vedic Financial
+                Astrology, Vedic Numerology, Astronomy and Universal
+                Mathematics. Explore a structured six-session learning pathway
+                designed to introduce pre-market directional analysis, intraday
+                reversal timing, price fluctuations and live-market verification
+                across global financial markets.
+              </p>
+
+              <div class="course-meta">
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Program Mentor</span>
+                    <div class="meta-value">Dr. Ashwin AM</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon"><i class="fa-solid fa-globe"></i></div>
+                  <div>
+                    <span class="meta-label">Market Coverage</span>
+                    <div class="meta-value">Global Financial Markets</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Learning Format</span>
+                    <div class="meta-value">Private 1-on-1 Mentorship</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STATISTICS -->
+
+              <div class="stats-strip">
+                <div class="stat">
+                  <span class="stat-value">19+</span>
+                  <span class="stat-label">Years of Research</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">60</span>
+                  <span class="stat-label">Grand Master Chapters</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">06</span>
+                  <span class="stat-label">Foundation Sessions</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">500+</span>
+                  <span class="stat-label">Global Media Features</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- MAIN WHITE CONTENT -->
+
+            <section class="course-content">
+              <div class="content-accordion">
+                <!-- 01 ABOUT -->
+                <details class="content-dropdown" open>
+                  <summary>
+                    <span class="dropdown-number">01</span>
+                    <span class="dropdown-title">About the Program</span>
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Stop Trading the Past. Start Studying the Future.
+                    </h2>
+                    <p class="section-description">
+                      Explore the foundational principles of W.D. Gann, Vedic
+                      Financial Astrology, Vedic Numerology, Astronomy and
+                      Universal Mathematics. This six-session foundation program
+                      introduces pre-market directional analysis, intraday
+                      reversal timing, price fluctuations and live-market
+                      verification across global financial markets.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 02 EXECUTIVE HIGHLIGHTS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">02</span>
+                    <span class="dropdown-title"
+                      >Executive Highlights & Key Breakthroughs</span
+                    >
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Six Key Areas of Intraday Market Analysis
+                    </h2>
+
+                    <div class="highlight-grid">
+                      <div class="highlight-card">
+                        <h3>Pre-Market Directional Analysis</h3>
+                        <p>
+                          Study potential bullish or bearish market bias before
+                          the opening bell.
+                        </p>
+                      </div>
+                      <div class="highlight-card">
+                        <h3>Intraday Reversal Timing</h3>
+                        <p>
+                          Explore potential turning windows for daily market
+                          highs and lows.
+                        </p>
+                      </div>
+                      <div class="highlight-card">
+                        <h3>Expected Price Fluctuations</h3>
+                        <p>
+                          Understand the introductory concepts behind expected
+                          intraday price movements.
+                        </p>
+                      </div>
+                      <div class="highlight-card">
+                        <h3>Cosmic Energy Mathematics</h3>
+                        <p>
+                          Explore calendar dates, planetary placements and
+                          Universal Mathematics.
+                        </p>
+                      </div>
+                      <div class="highlight-card">
+                        <h3>Secret Timeframe Selection</h3>
+                        <p>
+                          Study the 1-minute, 5-minute and 15-minute chart
+                          selection concepts.
+                        </p>
+                      </div>
+                      <div class="highlight-card">
+                        <h3>Live-Market Verification</h3>
+                        <p>
+                          Observe the concepts through live charts and
+                          structured preparation.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 03 LEARNING PATHWAY -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">03</span>
+                    <span class="dropdown-title"
+                      >Two-Tier Global Learning Pathway</span
+                    >
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+                  <div class="dropdown-body">
+                    <div class="pathway">
+                      <div class="path-card active">
+                        <div class="path-label">TIER 1 · GATEWAY</div>
+                        <h3>W.D. Gann Fast-Track Intraday Foundation</h3>
+                        <p>
+                          Six actionable sessions covering pre-market bias,
+                          reversal timing, price fluctuations, timeframe
+                          selection and live-market verification.
+                        </p>
+                      </div>
+                      <div class="path-card">
+                        <div class="path-label">TIER 2 · FLAGSHIP</div>
+                        <h3>The 6-Module Grand Master Program</h3>
+                        <p>
+                          60 confidential chapters covering Gann Time-Price,
+                          Vedic Sutras, Astronomy, historical research and macro
+                          market cycles.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 04 GLOBAL MARKETS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">04</span>
+                    <span class="dropdown-title"
+                      >One System – Four Global Markets</span
+                    >
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+                  <div class="dropdown-body">
+                    <div class="market-grid">
+                      <div class="market-card">
+                        <div>
+                          <h3>Equities & Blue-Chip Stocks</h3>
+                          <p>Indian, US, European and Asian stock markets.</p>
+                        </div>
+                      </div>
+                      <div class="market-card">
+                        <div>
+                          <h3>Major World Indices</h3>
+                          <p>
+                            Nifty, BankNifty, Dow Jones, Nasdaq, S&P 500, FTSE,
+                            DAX and Nikkei.
+                          </p>
+                        </div>
+                      </div>
+                      <div class="market-card">
+                        <div>
+                          <h3>Global Commodities</h3>
+                          <p>
+                            Gold, Silver, Copper, Crude Oil and Natural Gas.
+                          </p>
+                        </div>
+                      </div>
+                      <div class="market-card">
+                        <div>
+                          <h3>International Forex</h3>
+                          <p>Major, minor and cross-currency pairs.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 05 SIX SESSIONS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">05</span>
+                    <span class="dropdown-title"
+                      >Six Core Foundation Training Sessions</span
+                    >
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <div class="session-list">
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">01</span>
+                          <span class="session-title"
+                            >Breaking the Indicator Trap – W.D. Gann's Intraday
+                            Law</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Explore W.D. Gann's Time-Price philosophy, fundamental
+                          trading principles and the mathematical approach to
+                          intraday market movements.
+                        </div>
+                      </details>
+
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">02</span>
+                          <span class="session-title"
+                            >The Pre-Market Directional Code</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Study the introductory fusion of Numerology, Astrology
+                          and Mathematics used to assess potential bullish or
+                          bearish market direction before the opening bell.
+                        </div>
+                      </details>
+
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">03</span>
+                          <span class="session-title"
+                            >The Intraday Reversal Clock & Price Swings</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Explore potential intraday turning times, daily tops
+                          and bottoms, reversal windows and expected price
+                          fluctuations.
+                        </div>
+                      </details>
+
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">04</span>
+                          <span class="session-title"
+                            >The Cosmic Energy Intraday Blueprint</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Study calendar dates, planetary placements and
+                          Universal Energy Mathematics in relation to daily
+                          market analysis.
+                        </div>
+                      </details>
+
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">05</span>
+                          <span class="session-title"
+                            >The 1-Minute, 5-Minute & 15-Minute Timeframe
+                            Code</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Understand the Astrology and Numerology principles
+                          introduced for selecting suitable intraday chart
+                          timeframes.
+                        </div>
+                      </details>
+
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">06</span>
+                          <span class="session-title"
+                            >Live-Market Verification & Execution Protocol</span
+                          >
+                          <span class="session-arrow"
+                            ><i class="fa-solid fa-chevron-down"></i
+                          ></span>
+                        </summary>
+                        <div class="session-description">
+                          Apply the introductory concepts through structured
+                          daily preparation, live-chart observation and
+                          disciplined risk-management practices.
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 06 MENTORSHIP -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">06</span>
+                    <span class="dropdown-title"
+                      >Private Mentorship & Mandatory NDA</span
+                    >
+                    <span class="dropdown-arrow"
+                      ><i class="fa-solid fa-chevron-down"></i
+                    ></span>
+                  </summary>
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Exclusive One-on-One Learning
+                    </h2>
+                    <p class="section-description">
+                      Every session is delivered privately, online or offline,
+                      allowing personalised learning and direct interaction with
+                      the mentor. A mandatory Non-Disclosure Agreement is
+                      required before training begins to protect the
+                      confidentiality of proprietary research.
+                    </p>
+                    <div class="mentor-box" style="margin-top: 20px">
+                      <div>
+                        <h3>Dr. Ashwin AM</h3>
+                        <p>
+                          Honorary Doctorate in Financial Astrology · W.D. Gann
+                          Analyst · 19+ Years of Research · SEBI-Registered
+                          Market Experience Since 2007.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="mentor-note">
+                <strong>Direct Enrollment / WhatsApp:</strong> +91 6354156551
+                <br /><br />
+                Educational program. Trading and investing involve inherent
+                market risks. A mandatory NDA is required before training
+                begins.
+              </div>
+            </section>
+          </main>
+
+          <!-- RIGHT COURSE CARD -->
+
+          <aside class="course-right">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img
+                  class="course-image"
+                  src="https://images.unsplash.com/photo-1634704784915-aacf363b021f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  alt="W.D. Gann Fast-Track Intraday Foundation Program"
+                />
+                <div class="course-image-label">
+                  Module 1 · Foundation Program
+                </div>
+              </div>
+
+              <div class="card-content">
+                <div class="card-kicker">Exclusive Private Mentorship</div>
+
+                <h2 class="card-title">Course Investment</h2>
+
+                <div class="price-label">One-Time Tuition Fee</div>
+
+                <div class="course-price">$3,990 <span>USD</span></div>
+
+                <div class="price-note">Private 1-on-1 Training Program</div>
+
+                <div class="card-divider"></div>
+
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon"
+                      ><i class="fa-regular fa-calendar-check"></i
+                    ></span>
+                    <span class="detail-label">Training Sessions</span>
+                  </div>
+                  <span class="detail-value">06 Sessions</span>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon"
+                      ><i class="fa-regular fa-clock"></i
+                    ></span>
+                    <span class="detail-label">Session Duration</span>
+                  </div>
+                  <span class="detail-value">Approx. 1 Hour</span>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon"
+                      ><i class="fa-solid fa-user-tie"></i
+                    ></span>
+                    <span class="detail-label">Mentorship</span>
+                  </div>
+                  <span class="detail-value">Private 1-on-1</span>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon"
+                      ><i class="fa-solid fa-laptop"></i
+                    ></span>
+                    <span class="detail-label">Training Mode</span>
+                  </div>
+                  <span class="detail-value">Online / Offline</span>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon"
+                      ><i class="fa-solid fa-shield-halved"></i
+                    ></span>
+                    <span class="detail-label">Confidentiality</span>
+                  </div>
+                  <span class="detail-value">NDA Required</span>
+                </div>
+
+                <a href="tel:+916354156551" class="course-button">
+                  <span class="button-text">ENQUIRE ABOUT MODULE 1</span>
+                  <i class="fa-solid fa-arrow-right button-icon"></i>
+                </a>
+
+                <div class="card-footer">
+                  Speak directly with the program team for enrollment details.
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Keep only one curriculum accordion open at a time.
+        const sessions = document.querySelectorAll(".session-item");
+
+        sessions.forEach((session) => {
+          session.addEventListener("toggle", function () {
+            if (this.open) {
+              sessions.forEach((other) => {
+                if (other !== this) {
+                  other.open = false;
+                }
+              });
+            }
+          });
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const mainDropdowns = document.querySelectorAll(
+          ".content-accordion > .content-dropdown",
+        );
+
+        mainDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", function () {
+            if (this.open) {
+              mainDropdowns.forEach((other) => {
+                if (other !== this) {
+                  other.open = false;
+                }
+              });
+            }
+          });
+        });
+
+        const sessions = document.querySelectorAll(".session-item");
+
+        sessions.forEach((session) => {
+          session.addEventListener("toggle", function () {
+            if (this.open) {
+              sessions.forEach((other) => {
+                if (other !== this) {
+                  other.open = false;
+                }
+              });
+            }
+          });
+        });
+      });
+    </script>
+
+    <script>
+      // Sticky sidebar: top:150px initially, top:50px once scrolled.
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.querySelector(".course-right");
+        const stickyOffset = 50;
+
+        function updateSidebar() {
+          if (window.innerWidth <= 850) {
+            sidebar.classList.remove("is-sticky");
+            return;
+          }
+          const rect = sidebar.getBoundingClientRect();
+          // When the sidebar's natural top reaches the viewport top area,
+          // lock it at 50px; otherwise keep the 150px resting offset.
+          if (rect.top <= stickyOffset) {
+            sidebar.classList.add("is-sticky");
+          } else if (rect.top > 150) {
+            sidebar.classList.remove("is-sticky");
+          }
+        }
+
+        window.addEventListener("scroll", updateSidebar, { passive: true });
+        window.addEventListener("resize", updateSidebar);
+        updateSidebar();
+      });
+    </script>
+  </body>
+</html>

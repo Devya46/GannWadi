@@ -1,0 +1,3974 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 6 | W.D. Gann</title>
+    <link rel="icon" type="image/png" href="Photos/logo3.png" />
+  </head>
+  <body></body>
+</html>
+
+<!-- ---header--- -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astrology Trading</title>
+    <link rel="icon" type="image/png" href="Photos/logo3.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #070707;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+        touch-action: none;
+      }
+
+      /* ============================================================
+         HEADER WRAPPER
+         ============================================================ */
+      .premium-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        transition:
+          top 0.4s ease,
+          padding 0.4s ease;
+      }
+
+      /* ============================================================
+         NAVBAR
+         - default: full width, no rounding
+         - scrolled: rounded pill, centered, max-width
+         ============================================================ */
+      .navbar {
+        width: 100%;
+        max-width: 100%;
+        min-height: 72px;
+        padding: 7px 55px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        background: rgb(8 8 8 / 88%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        position: relative;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        transition:
+          max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+          min-height 0.4s ease,
+          padding 0.4s ease,
+          background 0.4s ease,
+          border-color 0.4s ease,
+          border-radius 0.45s ease,
+          box-shadow 0.4s ease,
+          margin 0.4s ease;
+      }
+
+      /* BRAND — larger logo, clipped so it doesn't stretch the bar */
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        overflow: visible;
+        transition:
+          opacity 0.25s ease,
+          transform 0.4s ease;
+      }
+
+      .brand img {
+        height: 73px;
+        width: auto;
+        max-width: 240px;
+        display: block;
+        object-fit: contain;
+        border-radius: 8px;
+        transition: height 0.3s ease;
+        /* pull logo up/down without adding layout height */
+        margin: -11px 0;
+      }
+
+      /* ============================================================
+         NAV LINKS
+         ============================================================ */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        list-style: none;
+        transition: gap 0.4s ease;
+      }
+
+      .nav-links > li {
+        position: relative;
+      }
+
+      .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: left;
+        gap: 6px;
+        color: #dedee3;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 9px 17px;
+        border-radius: 10px;
+        transition:
+          color 0.3s ease,
+          background 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+        background: #232323;
+      }
+
+      /* ============================================================
+         ACTIVE NAV STATE — brand-tinted pill + underline indicator
+         ============================================================ */
+      .nav-links a.active {
+        color: #fff;
+        background: rgba(247, 164, 75, 0.1);
+        position: relative;
+      }
+
+      .nav-links a.active::after {
+        content: "";
+        position: absolute;
+        left: 17px;
+        right: 17px;
+        bottom: 4px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #f9a42f, #f77735);
+        opacity: 0.9;
+      }
+
+      /* Scrolled state: keep it clean, just the pill */
+      .premium-header.scrolled .nav-links a.active::after {
+        left: 16px;
+        right: 16px;
+        bottom: 2px;
+      }
+
+      .dropdown-trigger i {
+        font-size: 11px;
+        transition: transform 0.3s ease;
+      }
+
+      .dropdown.open .dropdown-trigger i {
+        transform: rotate(180deg);
+      }
+
+      /* ============================================================
+         CTA
+         ============================================================ */
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #f1f1f1;
+        background: linear-gradient(90deg, #f9a42fe3, #f77735de);
+        border: 1px solid rgba(202, 151, 83, 0.65);
+        border-radius: 50px;
+        padding: 13px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow:
+          inset 0 0 12px rgba(204, 150, 75, 0.08),
+          0 0 18px rgba(204, 150, 75, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .nav-cta:hover {
+        background: linear-gradient(90deg, #f9a42f, #f77735);
+        color: #080808;
+        box-shadow: 0 0 25px rgba(204, 150, 75, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .nav-cta i {
+        font-size: 16px;
+      }
+
+      /* ============================================================
+         SCROLLED STATE -> rounded pill (same as original)
+         ============================================================ */
+      .premium-header.scrolled {
+        top: 14px;
+        padding: 0 22px;
+      }
+
+      .premium-header.scrolled .navbar {
+        max-width: max-content;
+        min-height: 50px;
+        padding: 0px 22px;
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 10px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      }
+
+      .premium-header.scrolled .brand {
+        display: none;
+      }
+
+      .premium-header.scrolled .nav-cta {
+        display: none;
+      }
+
+      .premium-header.scrolled .navbar {
+        justify-content: center;
+      }
+
+      .premium-header.scrolled .nav-links {
+        gap: 4px;
+      }
+
+      .premium-header.scrolled .nav-links a {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      /* ============================================================
+         MOBILE TOGGLE
+         ============================================================ */
+      .menu-toggle {
+        display: none;
+        width: 43px;
+        height: 43px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        background: #151515;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 10001;
+      }
+
+      /* ============================================================
+         MEGA DROPDOWN (desktop)
+         ============================================================ */
+      .mega-dropdown {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        width: 780px;
+        max-width: calc(100vw - 60px);
+        background: #0d0d0d;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s ease,
+          visibility 0.28s ease;
+        z-index: 10002;
+        overflow: hidden;
+      }
+
+      .dropdown.open .mega-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .mega-inner {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 0;
+      }
+
+      /* LEFT: module list */
+      .mega-list {
+        list-style: none;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mega-list li {
+        list-style: none;
+      }
+
+      .module-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 14px;
+        text-decoration: none;
+        text-align: left;
+        transition:
+          background 0.22s ease,
+          transform 0.22s ease;
+        border: 1px solid transparent;
+      }
+
+      .module-item:hover,
+      .module-item.is-hovered {
+        background: #171717;
+        border-color: rgba(247, 164, 75, 0.18);
+        transform: translateX(3px);
+      }
+
+      .module-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .module-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #7c7c85;
+      }
+
+      .module-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #e9e9ee;
+      }
+
+      .module-item:hover .module-title,
+      .module-item.is-hovered .module-title {
+        color: #fff;
+      }
+
+      /* RIGHT: preview image */
+      .mega-preview {
+        position: relative;
+        background: #111;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        min-height: 340px;
+      }
+
+      .preview-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.08);
+        transition:
+          opacity 0.5s ease,
+          transform 0.7s ease;
+        filter: brightness(0.85) saturate(1.05);
+      }
+
+      .preview-img.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .mega-preview::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(13, 13, 13, 0.85) 0%,
+          rgba(13, 13, 13, 0.15) 45%,
+          rgba(13, 13, 13, 0.05) 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .preview-caption {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        right: 20px;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .preview-caption .caption-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #f7a44b;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(247, 164, 75, 0.45);
+        padding: 4px 10px;
+        border-radius: 100px;
+        margin-bottom: 8px;
+        backdrop-filter: blur(6px);
+      }
+
+      .preview-caption h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.3;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+        max-width: 260px;
+      }
+
+      /* ============================================================
+         RESPONSIVE
+         ============================================================ */
+      @media (max-width: 1150px) {
+        .navbar {
+          padding: 10px 24px;
+          gap: 12px;
+        }
+
+        .brand img {
+          height: 56px;
+          margin: -8px 0;
+        }
+
+        .nav-links {
+          gap: 2px;
+        }
+
+        .nav-links a {
+          padding: 12px 12px;
+          font-size: 13px;
+        }
+
+        .nav-cta {
+          padding: 12px 16px;
+          font-size: 13px;
+        }
+
+        .premium-header.scrolled .navbar {
+          max-width: 880px;
+        }
+
+        .mega-dropdown {
+          width: 720px;
+        }
+
+        .mega-inner {
+          grid-template-columns: 1fr 290px;
+        }
+      }
+
+      /* TABLET & MOBILE */
+      @media (max-width: 850px) {
+        .premium-header {
+          top: 0;
+          padding: 0;
+        }
+
+        .navbar {
+          min-height: 66px;
+          padding: 0 18px;
+          justify-content: space-between;
+          border-radius: 0;
+        }
+
+        .brand img {
+          height: 54px;
+          margin: -8px 0;
+        }
+
+        .menu-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-left: auto;
+        }
+
+        /* Mobile nav panel */
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          left: 0;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 5px;
+          padding: 15px;
+          background: #080808;
+          border: 1px solid rgba(255, 255, 255, 0.13);
+          border-radius: 22px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(-10px);
+          transition: all 0.3s ease;
+          z-index: 10000;
+          max-height: calc(100vh - 120px);
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+
+        .nav-links > li {
+          width: 100%;
+        }
+
+        .nav-links a {
+          width: 100%;
+          justify-content: flex-start;
+          padding: 15px 18px;
+          font-size: 14px;
+        }
+
+        /* Mobile: full-width active highlight */
+        .nav-links a.active {
+          background: #292929;
+        }
+
+        .nav-links a.active::after {
+          left: auto;
+          right: 18px;
+          bottom: 50%;
+          transform: translateY(50%);
+          width: 3px;
+          height: 18px;
+          border-radius: 3px;
+        }
+
+        .dropdown-trigger {
+          justify-content: space-between !important;
+        }
+
+        .dropdown-trigger i {
+          margin-left: auto;
+        }
+
+        /* Mobile: mega dropdown becomes inline list */
+        .mega-dropdown {
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: none;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          border-radius: 0;
+          display: none;
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transition: none;
+          overflow: visible;
+        }
+
+        .dropdown.open .mega-dropdown {
+          display: block;
+          transform: none;
+        }
+
+        .mega-inner {
+          display: block;
+        }
+
+        .mega-list {
+          padding: 4px 0 0 6px;
+          gap: 4px;
+        }
+
+        .module-item {
+          padding: 11px 14px;
+          background: #141414;
+          border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .module-item:hover,
+        .module-item.is-hovered {
+          transform: none;
+        }
+
+        .module-title {
+          font-size: 12.5px;
+        }
+
+        .module-label {
+          font-size: 9px;
+        }
+
+        .mega-preview {
+          display: none;
+        }
+
+        .nav-links .mobile-cta {
+          display: flex;
+          justify-content: center;
+          margin-top: 10px;
+          padding: 14px;
+          color: #e8b66c;
+          background: rgba(185, 125, 50, 0.17);
+          border: 1px solid rgba(202, 151, 83, 0.55);
+        }
+
+        .nav-links .mobile-cta:hover {
+          background: #c18b4a;
+          color: #000;
+        }
+
+        .desktop-cta {
+          display: none;
+        }
+
+        /* Mobile scrolled -> rounded pill */
+        .premium-header.scrolled {
+          top: 10px;
+          padding: 0 14px;
+        }
+
+        .premium-header.scrolled .navbar {
+          max-width: 650px;
+          min-height: 60px;
+          justify-content: space-between;
+          padding: 0 18px;
+          border-radius: 100px;
+          border: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .premium-header.scrolled .brand {
+          display: flex;
+        }
+
+        .premium-header.scrolled .brand img {
+          height: 46px;
+          margin: -8px 0;
+        }
+
+        .premium-header.scrolled .menu-toggle {
+          display: flex;
+        }
+
+        .premium-header.scrolled .nav-links {
+          display: flex;
+        }
+      }
+
+      @media (min-width: 851px) {
+        .mobile-cta {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .navbar {
+          padding: 0 14px;
+        }
+
+        .premium-header.scrolled {
+          padding: 0 10px;
+        }
+
+        .brand img {
+          height: 48px;
+          margin: -6px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ PREMIUM HEADER ============ -->
+    <header class="premium-header" id="premiumHeader">
+      <div class="navbar">
+        <!-- BRAND -->
+        <a href="index.html" class="brand" aria-label="Home">
+          <img src="Photos//logo2.png" alt="Astro Trading Logo" />
+        </a>
+
+        <!-- NAVIGATION -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- ============ MODULES DROPDOWN ============ -->
+          <li class="dropdown" id="modulesDropdown">
+            <a
+              href="#modules"
+              class="dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Modules
+              <i class="fa-solid fa-chevron-down"></i>
+            </a>
+
+            <div class="mega-dropdown" role="menu" aria-label="Modules menu">
+              <div class="mega-inner">
+                <!-- LEFT : module list -->
+                <ul class="mega-list">
+                  <li>
+                    <a
+                      href="Module1.html"
+                      class="module-item"
+                      data-module="1"
+                      data-title="W.D. Gann Fast-Track Intraday Foundation Program™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 1</span>
+                        <span class="module-title"
+                          >W.D. Gann Fast-Track Intraday Foundation
+                          Program™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module2.html"
+                      class="module-item"
+                      data-module="2"
+                      data-title="The Gann Precision Architecture™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 2</span>
+                        <span class="module-title"
+                          >The Gann Precision Architecture™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module3.html"
+                      class="module-item"
+                      data-module="3"
+                      data-title="The Celestial Decoder™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 3</span>
+                        <span class="module-title">The Celestial Decoder™</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module4.html"
+                      class="module-item"
+                      data-module="4"
+                      data-title="The Astronomical Alpha Vault™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 4</span>
+                        <span class="module-title"
+                          >The Astronomical Alpha Vault™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module5.html"
+                      class="module-item"
+                      data-module="5"
+                      data-title="The Precision Price-Time Accelerator™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 5</span>
+                        <span class="module-title"
+                          >The Precision Price-Time Accelerator™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module6.html"
+                      class="module-item"
+                      data-module="6"
+                      data-title="The Grand Master Macro-Cipher™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 6</span>
+                        <span class="module-title"
+                          >The Grand Master Macro-Cipher™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+
+                <!-- RIGHT : image preview -->
+                <div class="mega-preview">
+                  <img
+                    class="preview-img active"
+                    data-module="1"
+                    src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 1 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="2"
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 2 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="3"
+                    src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 3 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="4"
+                    src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 4 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="5"
+                    src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 5 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="6"
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 6 preview"
+                  />
+
+                  <div class="preview-caption">
+                    <span class="caption-tag" id="captionTag">Module 1</span>
+                    <h4 id="captionTitle">
+                      W.D. Gann Fast-Track Intraday Foundation Program™
+                    </h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="About.html">About Us</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+          <li>
+            <a href="democall.html" class="mobile-cta">
+              <i class="fa-solid fa-gift"></i>
+              Free Consultation
+            </a>
+          </li>
+        </ul>
+
+        <!-- DESKTOP CTA -->
+        <a href="democall.html" class="nav-cta desktop-cta">
+          <i class="fa-solid fa-gift"></i>
+          Free Consultation
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          type="button"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <script>
+      /* ==================================================
+         SCROLL ANIMATION
+         ================================================== */
+      const header = document.getElementById("premiumHeader");
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (window.scrollY > 60) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        },
+        { passive: true },
+      );
+
+      /* ==================================================
+         AUTO ACTIVE NAV LINK (based on current page)
+         ================================================== */
+      (function setActiveNavLink() {
+        // Get current page filename, e.g. "About.html"
+        let current = window.location.pathname.split("/").pop();
+
+        // Root URL (directory) -> treat as index.html
+        if (!current) current = "index.html";
+
+        const currentLower = current.toLowerCase();
+
+        // Clear any pre-existing active classes
+        document.querySelectorAll(".nav-links > li > a").forEach((a) => {
+          a.classList.remove("active");
+        });
+
+        // Find & apply the matching nav link
+        document.querySelectorAll(".nav-links > li > a").forEach((a) => {
+          const href = (a.getAttribute("href") || "")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+          // Direct page match
+          if (href === currentLower) {
+            a.classList.add("active");
+          }
+
+          // If on Module1-6 pages, highlight the Modules dropdown trigger
+          if (
+            a.classList.contains("dropdown-trigger") &&
+            /^module[1-6]\.html$/i.test(currentLower)
+          ) {
+            a.classList.add("active");
+          }
+        });
+      })();
+
+      /* ==================================================
+         MOBILE MENU
+         ================================================== */
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function closeMenu() {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-expanded", "false");
+        closeDropdown();
+      }
+
+      menuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = navLinks.classList.toggle("open");
+        document.body.classList.toggle("menu-open", isOpen);
+        menuToggle.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        if (!isOpen) closeDropdown();
+      });
+
+      /* ==================================================
+         DROPDOWN
+         ================================================== */
+      const modulesDropdown = document.getElementById("modulesDropdown");
+      const dropdownTrigger =
+        modulesDropdown.querySelector(".dropdown-trigger");
+
+      function closeDropdown() {
+        modulesDropdown.classList.remove("open");
+        dropdownTrigger.setAttribute("aria-expanded", "false");
+      }
+
+      function openDropdown() {
+        modulesDropdown.classList.add("open");
+        dropdownTrigger.setAttribute("aria-expanded", "true");
+      }
+
+      dropdownTrigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (modulesDropdown.classList.contains("open")) {
+          closeDropdown();
+        } else {
+          openDropdown();
+        }
+      });
+
+      let hoverCloseTimeout;
+      modulesDropdown.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 850) {
+          clearTimeout(hoverCloseTimeout);
+          openDropdown();
+        }
+      });
+      modulesDropdown.addEventListener("mouseleave", () => {
+        if (window.innerWidth > 850) {
+          hoverCloseTimeout = setTimeout(closeDropdown, 180);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!modulesDropdown.contains(e.target)) closeDropdown();
+        if (!header.contains(e.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMenu();
+          closeDropdown();
+        }
+      });
+
+      /* ==================================================
+         HOVER IMAGE SWAPPER
+         ================================================== */
+      const moduleItems = document.querySelectorAll(".module-item");
+      const previewImages = document.querySelectorAll(".preview-img");
+      const captionTag = document.getElementById("captionTag");
+      const captionTitle = document.getElementById("captionTitle");
+
+      function setActiveModule(moduleNum) {
+        previewImages.forEach((img) => {
+          img.classList.toggle("active", img.dataset.module === moduleNum);
+        });
+
+        moduleItems.forEach((item) => {
+          item.classList.toggle(
+            "is-hovered",
+            item.dataset.module === moduleNum,
+          );
+        });
+
+        const activeItem = document.querySelector(
+          `.module-item[data-module="${moduleNum}"]`,
+        );
+        if (activeItem) {
+          captionTag.textContent = "Module " + moduleNum;
+          captionTitle.textContent = activeItem.dataset.title;
+        }
+      }
+
+      moduleItems.forEach((item) => {
+        item.addEventListener("mouseenter", () => {
+          setActiveModule(item.dataset.module);
+        });
+        item.addEventListener("focus", () => {
+          setActiveModule(item.dataset.module);
+        });
+        item.addEventListener("click", () => {
+          setActiveModule(item.dataset.module);
+          dropdownTrigger.classList.add("active");
+          document.querySelectorAll(".nav-links > li > a").forEach((a) => {
+            if (a !== dropdownTrigger) a.classList.remove("active");
+          });
+          closeDropdown();
+          closeMenu();
+        });
+      });
+
+      const observer = new MutationObserver(() => {
+        if (modulesDropdown.classList.contains("open")) {
+          setActiveModule("1");
+        }
+      });
+      observer.observe(modulesDropdown, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ---- all --  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 4 | The Astronomical Alpha Vault™</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --navy: #061d30;
+        --navy2: #102c43;
+        --orange: #f45b08;
+        --gold: #e9b66e;
+        --heading: #102a45;
+        --text: #536b82;
+        --muted: #8495a9;
+        --border: #e6ebf1;
+        --light: #f5f7fa;
+        --white: #fff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: #f3f6fa;
+      }
+
+      .course-section {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
+        background: #fefeff;
+        font-family: "DM Sans", sans-serif !important;
+      }
+
+      .course-section:before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 780px;
+        z-index: -2;
+        background:
+          radial-gradient(
+            ellipse at 95% 5%,
+            rgb(184 66 13 / 10%),
+            transparent 30%
+          ),
+          radial-gradient(
+            ellipse at 10% 75%,
+            rgb(0 100 145 / 31%),
+            transparent 38%
+          ),
+          linear-gradient(90deg, rgb(0 14 36), rgb(0 0 0));
+      }
+
+      .course-section:after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 850px;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 55px 55px;
+      }
+
+      .course-container {
+        max-width: 1260px;
+        width: calc(100% - 48px);
+        margin: auto;
+        padding: 152px 0 80px;
+      }
+
+      .course-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .course-left {
+        min-width: 0;
+      }
+
+      /* HERO */
+
+      .course-hero {
+        color: white;
+        padding: 15px 0 38px;
+      }
+
+      .course-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #f5bd7b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 21px;
+      }
+
+      .course-kicker:before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: var(--orange);
+      }
+
+      .course-title {
+        max-width: 850px;
+        color: #fff;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(38px, 4.4vw, 54px);
+        line-height: 1.19;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+      }
+
+      .course-title span {
+        color: var(--gold);
+      }
+
+      .course-description {
+        max-width: 800px;
+        color: #c2d2e0;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+
+      .course-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 34px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding-right: 12px;
+      }
+
+      .meta-item:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .meta-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: #f5bd7b;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .meta-label {
+        display: block;
+        color: #9fb3c6;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+
+      .meta-value {
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      /* STATISTICS */
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 29px;
+        padding: 22px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .stat {
+        text-align: center;
+        padding: 3px 8px;
+      }
+
+      .stat:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .stat-value {
+        display: block;
+        color: #edc58d;
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        display: block;
+        color: #b7c8d8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+        text-transform: uppercase;
+        margin-top: 7px;
+      }
+
+      /* WHITE CONTENT */
+
+      .course-content {
+        padding: 34px 35px;
+        background: #ffffff;
+        border: 1px solid #8686866b;
+        border-radius: 17px;
+        box-shadow: 0 12px 45px rgb(20 40 70 / 14%);
+      }
+
+      .section-heading {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 29px;
+        line-height: 1.35;
+        margin-bottom: 14px;
+      }
+
+      .section-description {
+        color: #61768b;
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      /* EXECUTIVE HIGHLIGHTS */
+
+      .highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 21px;
+      }
+
+      .highlight-card {
+        padding: 17px;
+        border: 1px solid #e8edf2;
+        border-radius: 11px;
+        background: #fff;
+        transition: 0.25s ease;
+      }
+
+      .highlight-card:hover {
+        border-color: #efc39d;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(20, 40, 70, 0.05);
+      }
+
+      .highlight-card h3 {
+        color: var(--heading);
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+
+      .highlight-card p {
+        color: #708196;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* LEARNING PATHWAY */
+
+      .pathway {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+        margin-top: 20px;
+      }
+
+      .path-card {
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fafbfd;
+      }
+
+      .path-card.active {
+        background: #fff9f3;
+        border-color: #f0c6a5;
+      }
+
+      .path-label {
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        margin-bottom: 10px;
+      }
+
+      .path-card h3 {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        line-height: 1.45;
+        margin-bottom: 10px;
+      }
+
+      .path-card p {
+        color: #687c90;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .path-tag {
+        display: inline-block;
+        margin-top: 13px;
+        padding: 6px 9px;
+        border-radius: 5px;
+        background: #fff0e7;
+        color: #d95a15;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* GLOBAL MARKETS */
+
+      .market-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .market-card {
+        display: flex;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+
+      .market-card h3 {
+        color: var(--heading);
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .market-card p {
+        color: #75869a;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      /* ---------------------------------------------------- */
+      /* REDESIGNED CURRICULUM — PHASE DROPDOWNS               */
+      /* ---------------------------------------------------- */
+
+      .curriculum-intro {
+        margin-bottom: 20px;
+      }
+
+      .phase-dropdown {
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+        margin-bottom: 12px;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .phase-dropdown:last-child {
+        margin-bottom: 0;
+      }
+
+      .phase-dropdown:hover,
+      .phase-dropdown[open] {
+        border-color: #e9c29f;
+        box-shadow: 0 5px 18px rgba(20, 40, 70, 0.045);
+      }
+
+      .phase-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        cursor: pointer;
+        min-height: 68px;
+        background: #fcfdfe;
+        transition: background 0.25s;
+      }
+
+      .phase-dropdown[open] > summary {
+        background: #fdfaf7;
+        border-bottom: 1px solid #f2e6db;
+      }
+
+      .phase-dropdown > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .phase-badge {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: #fff0e7;
+        color: var(--orange);
+        font-size: 13px;
+        font-weight: 800;
+        font-family: "Playfair Display", serif;
+      }
+
+      .phase-summary-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .phase-summary-text .phase-name {
+        display: block;
+        color: var(--orange);
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+
+      .phase-summary-text h3 {
+        color: var(--heading);
+        font-size: 15.5px;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+
+      .phase-chapter-count {
+        flex: 0 0 auto;
+        padding: 5px 10px;
+        border-radius: 5px;
+        background: #fff;
+        border: 1px solid #e3eaf1;
+        color: #7a8ba0;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .phase-arrow {
+        width: 31px;
+        height: 31px;
+        flex: 0 0 31px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3f6f9;
+        color: #627991;
+        font-size: 11px;
+        transition: 0.25s;
+      }
+
+      .phase-dropdown[open] > summary .phase-arrow {
+        transform: rotate(180deg);
+        background: #fff2eb;
+        color: #f45b08;
+      }
+
+      .phase-body {
+        padding: 18px;
+        animation: dropdownReveal 0.25s ease;
+      }
+
+      .chapter-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .chapter-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 17px 16px 15px;
+        border: 1px solid #e6ebf1;
+        border-radius: 11px;
+        background: #fff;
+        transition: 0.22s ease;
+      }
+
+      .chapter-card:hover {
+        border-color: #edc09a;
+        box-shadow: 0 6px 20px rgba(20, 40, 70, 0.06);
+        transform: translateY(-2px);
+      }
+
+      .chapter-card-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .chapter-num {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: #fff1e9;
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .chapter-horizon {
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #f3f6f9;
+        color: #7a8ba0;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .chapter-card h4 {
+        color: var(--heading);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.55;
+      }
+
+      .chapter-card p {
+        color: #6d8095;
+        font-size: 12.5px;
+        line-height: 1.8;
+      }
+
+      .chapter-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+      }
+
+      .chapter-tag {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: #fff5ee;
+        border: 1px solid #f7ddc9;
+        color: #c9641f;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+
+      .chapter-card.featured {
+        background: #fffdfb;
+        border-color: #f0d3ba;
+      }
+
+      .chapter-card.featured::before {
+        content: "★";
+        position: absolute;
+        top: 11px;
+        right: 13px;
+        font-size: 11px;
+        color: #efb072;
+      }
+
+      /* SESSION ACCORDION (kept for other dropdowns if needed) */
+
+      .session-list {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 20px;
+      }
+
+      .session-item {
+        border: 1px solid #e6ebf1;
+        border-radius: 11px;
+        background: #fff;
+        overflow: hidden;
+        transition: 0.25s ease;
+      }
+
+      .session-item:hover,
+      .session-item[open] {
+        border-color: #edc09a;
+        box-shadow: 0 5px 18px rgba(20, 40, 70, 0.045);
+      }
+
+      .session-summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 17px 18px;
+        cursor: pointer;
+      }
+
+      .session-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .session-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+      }
+
+      .session-number {
+        width: 37px;
+        height: 37px;
+        flex: 0 0 37px;
+        display: grid;
+        place-items: center;
+        background: #fff1e9;
+        color: var(--orange);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .session-title {
+        color: var(--heading);
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.6;
+      }
+
+      .session-arrow {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3f6f9;
+        color: #637991;
+        font-size: 10px;
+        transition: 0.25s;
+      }
+
+      .session-item[open] .session-arrow {
+        transform: rotate(180deg);
+        background: #fff0e7;
+        color: var(--orange);
+      }
+
+      .session-description {
+        padding: 0 25px 19px 68px;
+        color: #64798e;
+        font-size: 14px;
+        line-height: 1.9;
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* MENTOR */
+
+      .mentor-box {
+        display: flex;
+        gap: 17px;
+        align-items: flex-start;
+        padding: 20px;
+        background: #f7f9fb;
+        border: 1px solid #e7edf2;
+        border-radius: 12px;
+      }
+
+      .mentor-box h3 {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        margin-bottom: 8px;
+      }
+
+      .mentor-box p {
+        color: #718397;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .mentor-note {
+        padding-top: 22px;
+        margin-top: 25px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        line-height: 1.9;
+        color: #7c8da0;
+      }
+
+      .mentor-note strong {
+        color: var(--heading);
+      }
+
+      /* SIDEBAR */
+
+      .course-right {
+        position: sticky;
+        top: 150px;
+        align-self: start;
+        z-index: 5;
+        transition: top 0.3s ease;
+      }
+
+      .course-right.is-sticky {
+        top: 50px;
+      }
+
+      @media (max-width: 850px) {
+        .course-right {
+          position: relative;
+          top: auto !important;
+        }
+      }
+
+      .course-card {
+        padding: 17px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e2e8ef;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+      }
+
+      .course-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 205px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #061521;
+      }
+
+      .course-image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.4s;
+      }
+
+      .course-image-wrapper:hover .course-image {
+        transform: scale(1.04);
+      }
+
+      .course-image-label {
+        position: absolute;
+        bottom: 11px;
+        left: 11px;
+        padding: 7px 10px;
+        background: rgba(3, 26, 45, 0.88);
+        color: white;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .card-content {
+        padding: 19px 3px 3px;
+      }
+
+      .card-kicker {
+        color: var(--orange);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .card-title {
+        color: var(--heading);
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        margin-bottom: 16px;
+      }
+
+      .price-label {
+        color: #8796a8;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .course-price {
+        color: var(--heading);
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-top: 5px;
+      }
+
+      .course-price span {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      .price-note {
+        color: #8494a7;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      .card-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 17px 0 7px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 0;
+        border-bottom: 1px solid #edf0f4;
+      }
+
+      .detail-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .detail-icon {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+        display: grid;
+        place-items: center;
+        color: var(--orange);
+        background: #fff1e9;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .detail-label {
+        color: #8191a5;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .detail-value {
+        color: var(--heading);
+        font-size: 13px;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .course-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 51px;
+        padding: 0 16px;
+        margin-top: 17px;
+        border-radius: 8px;
+        background: linear-gradient(110deg, #fa650d, #e94d00);
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 9px 23px rgba(244, 91, 8, 0.22);
+        transition: 0.25s;
+      }
+
+      .course-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 13px 27px rgba(244, 91, 8, 0.3);
+      }
+
+      .button-text {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .button-icon {
+        font-size: 14px;
+      }
+
+      .card-footer {
+        margin-top: 13px;
+        text-align: center;
+        color: #8b9aab;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1050px) {
+        .course-layout {
+          grid-template-columns: minmax(0, 1fr) 315px;
+          gap: 22px;
+        }
+
+        .course-container {
+          width: calc(100% - 40px);
+        }
+        .course-card {
+          padding: 14px;
+        }
+        .course-image-wrapper {
+          height: 175px;
+        }
+        .course-content {
+          padding: 29px 24px;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .course-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .course-right {
+          position: relative;
+          top: auto !important;
+          grid-row: 2;
+          width: 100%;
+        }
+
+        .course-card {
+          max-width: 480px;
+          margin: auto;
+          padding: 17px;
+        }
+
+        .course-image-wrapper {
+          height: 230px;
+        }
+        .course-section:before {
+          height: 1050px;
+        }
+
+        .chapter-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .course-container {
+          width: calc(100% - 30px);
+          padding: 45px 0 40px;
+        }
+
+        .course-title {
+          font-size: 34px;
+          letter-spacing: -0.5px;
+        }
+
+        .course-description {
+          font-size: 15px;
+        }
+
+        .course-meta {
+          grid-template-columns: 1fr;
+          gap: 13px;
+          margin-top: 25px;
+          padding-top: 20px;
+        }
+
+        .meta-item {
+          border-right: 0 !important;
+          padding: 0;
+        }
+
+        .stats-strip {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px 0;
+          padding: 18px 8px;
+        }
+
+        .stat:nth-child(2) {
+          border-right: 0;
+        }
+
+        .stat:nth-child(1),
+        .stat:nth-child(2) {
+          padding-bottom: 13px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .stat-value {
+          font-size: 26px;
+        }
+
+        .course-content {
+          padding: 24px 17px;
+          border-radius: 13px;
+        }
+
+        .section-heading {
+          font-size: 24px;
+        }
+
+        .highlight-grid,
+        .pathway,
+        .market-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .session-summary {
+          padding: 14px 12px;
+          gap: 8px;
+        }
+
+        .session-left {
+          gap: 10px;
+        }
+        .session-number {
+          width: 33px;
+          height: 33px;
+          flex-basis: 33px;
+        }
+        .session-title {
+          font-size: 14px;
+        }
+
+        .session-description {
+          padding: 0 14px 17px 55px;
+          font-size: 13px;
+        }
+
+        .mentor-box {
+          padding: 15px;
+        }
+        .course-image-wrapper {
+          height: 190px;
+        }
+        .course-price {
+          font-size: 33px;
+        }
+
+        .phase-dropdown > summary {
+          padding: 13px 12px;
+          gap: 10px;
+          min-height: 60px;
+        }
+
+        .phase-badge {
+          width: 33px;
+          height: 33px;
+          flex-basis: 33px;
+          font-size: 12px;
+        }
+
+        .phase-summary-text h3 {
+          font-size: 13.5px;
+        }
+
+        .phase-chapter-count {
+          display: none;
+        }
+
+        .phase-body {
+          padding: 13px;
+        }
+
+        .chapter-card {
+          padding: 15px 14px 13px;
+        }
+      }
+
+      /* MAIN CONTENT ACCORDIONS */
+
+      .content-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .content-dropdown {
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .content-dropdown:hover,
+      .content-dropdown[open] {
+        border-color: #e9c29f;
+        box-shadow: 0 5px 18px rgba(20, 40, 70, 0.045);
+      }
+
+      .content-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px 20px;
+        cursor: pointer;
+        min-height: 70px;
+      }
+
+      .content-dropdown > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .dropdown-number {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        background: #fff2eb;
+        color: #f45b08;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .dropdown-title {
+        flex: 1;
+        color: #102a45;
+        font-size: 17px;
+        line-height: 1.5;
+        font-weight: 800;
+      }
+
+      .dropdown-arrow {
+        width: 31px;
+        height: 31px;
+        flex: 0 0 31px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3f6f9;
+        color: #627991;
+        font-size: 11px;
+        transition: 0.25s;
+      }
+
+      .content-dropdown[open] > summary .dropdown-arrow {
+        transform: rotate(180deg);
+        background: #fff2eb;
+        color: #f45b08;
+      }
+
+      .dropdown-body {
+        padding: 5px 22px 24px 70px;
+        animation: dropdownReveal 0.25s ease;
+      }
+
+      @keyframes dropdownReveal {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* NESTED SESSION ACCORDIONS */
+
+      .dropdown-body .session-list {
+        margin-top: 10px;
+      }
+
+      .dropdown-body .session-item {
+        border-radius: 9px;
+      }
+
+      .dropdown-body .session-summary {
+        padding: 15px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 600px) {
+        .content-dropdown > summary {
+          padding: 14px 12px;
+          gap: 10px;
+          min-height: 62px;
+        }
+
+        .dropdown-number {
+          width: 33px;
+          height: 33px;
+          flex-basis: 33px;
+          font-size: 11px;
+        }
+
+        .dropdown-title {
+          font-size: 14px;
+        }
+
+        .dropdown-body {
+          padding: 4px 14px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="course-section">
+      <div class="course-container">
+        <div class="course-layout">
+          <!-- LEFT CONTENT -->
+          <main class="course-left">
+            <!-- HERO -->
+            <header class="course-hero">
+              <div class="course-kicker">Tier 2 · Grand Master Capstone</div>
+
+              <h1 class="course-title">
+                The <span>Grand Master Macro-Cipher™</span>
+              </h1>
+
+              <p class="course-description">
+                Master the hidden architecture of Global Financial Markets
+                through W.D. Gann's legendary 264-trade intraday principles,
+                confidential Sector Rotation Cycles, the Death Cycle Probability
+                Detector and Global Macro-Event Forecasting. Explore 7
+                confidential chapters across 3 progressive phases, integrating
+                Numerology, Astronomy, Vedic Astrology, Universal Mathematics
+                and historical Gann research to develop a comprehensive
+                perspective on global equities, indices, commodities and
+                international forex.
+              </p>
+
+              <div class="course-meta">
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Program Mentor</span>
+                    <div class="meta-value">Dr. Ashwin AM</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-solid fa-globe"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Market Coverage</span>
+                    <div class="meta-value">Global Financial Markets</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Learning Format</span>
+                    <div class="meta-value">Private 1-on-1 Mentorship</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STATISTICS -->
+              <div class="stats-strip">
+                <div class="stat">
+                  <span class="stat-value">19+</span>
+                  <span class="stat-label">Years of Research</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">07</span>
+                  <span class="stat-label">Confidential Chapters</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">10</span>
+                  <span class="stat-label">Intensive Sessions</span>
+                </div>
+
+                <div class="stat">
+                  <span class="stat-value">03</span>
+                  <span class="stat-label">Months Backend Support</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- MAIN WHITE CONTENT -->
+            <section class="course-content">
+              <div class="content-accordion">
+                <!-- 01 ABOUT THE MODULE -->
+                <details class="content-dropdown" open>
+                  <summary>
+                    <span class="dropdown-number">01</span>
+                    <span class="dropdown-title">About the Module</span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      See the Entire Global Market Chessboard
+                    </h2>
+
+                    <p class="section-description">
+                      True market mastery is not just about identifying
+                      individual trading opportunities. It is about
+                      understanding the broader forces that influence global
+                      capital flows, sector leadership, structural market
+                      changes and major economic events.
+
+                      <br /><br />
+
+                      Most traders remain focused on individual charts, often
+                      overlooking sector rotations, structural stock collapses
+                      and global macro developments that can create significant
+                      volatility across financial markets.
+
+                      <br /><br />
+
+                      Module 6 – The Grand Master Macro-Cipher™ is the
+                      culminating capstone of the entire six-module Grand Master
+                      curriculum.
+
+                      <br /><br />
+
+                      This advanced program brings together W.D. Gann's
+                      mathematical principles, Vedic Astrology, Numerology,
+                      Astronomy and Universal Mathematics through seven
+                      confidential chapters across three progressive phases.
+
+                      <br /><br />
+
+                      Explore the Grand Tri-Science Convergence, Master Index
+                      Cipher, Eternal Vedic Sutras, Sector-Wise Market
+                      Forecasting, Death Cycle Probability Analysis, Gann's
+                      legendary 264 intraday trades and Global Mundane
+                      Macro-Prophecies.
+
+                      <br /><br />
+
+                      The objective is to develop a comprehensive analytical
+                      perspective that connects individual market movements with
+                      broader global financial and macroeconomic cycles.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 02 EXECUTIVE HIGHLIGHTS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">02</span>
+                    <span class="dropdown-title">
+                      Executive Highlights & Key Breakthroughs
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Seven Grand Master Breakthroughs
+                    </h2>
+
+                    <div class="highlight-grid">
+                      <div class="highlight-card">
+                        <h3>Grand Tri-Science Convergence</h3>
+                        <p>
+                          Explore the relationship between Numerology, Astronomy
+                          and Astrology in analysing market psychology, capital
+                          flows and potential financial turning points.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>The Master Index Cipher</h3>
+                        <p>
+                          Decode the relationship between TTTTA cycle names,
+                          associated planets and specific page numbers for
+                          studying quarterly and annual market extremes.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Eternal Vedic Cross-Market Sutras</h3>
+                        <p>
+                          Explore the application of Eternal Vedic Sutras across
+                          international Stocks, Indices, Commodities and Forex
+                          markets.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Institutional Sector Rotation</h3>
+                        <p>
+                          Study sector-wise forecasting cycles to identify
+                          industries potentially entering leadership or
+                          distribution phases.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Death Cycle Probability Detector</h3>
+                        <p>
+                          Explore a specialised analytical framework for
+                          evaluating potential structural deterioration in
+                          stocks and contracts.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>W.D. Gann's 264 Intraday Trades</h3>
+                        <p>
+                          Examine the historical 264-trade achievement and study
+                          the intraday timing and execution principles
+                          associated with it.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Global Macro & Black-Swan Foresight</h3>
+                        <p>
+                          Explore mundane forecasting methodologies associated
+                          with natural disasters, floods and geopolitical wars
+                          and their potential global market implications.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 03 LEARNING PATHWAY -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">03</span>
+                    <span class="dropdown-title">
+                      Grand Master Learning Pathway & Eligibility
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      The Final Stage of the Six-Module Mastery Journey
+                    </h2>
+
+                    <p class="section-description">
+                      Module 6 represents the crowning synthesis of the entire
+                      Grand Master curriculum. It brings together the
+                      mathematical, numerological, Vedic, astronomical and
+                      price-time disciplines developed throughout Modules 1 to
+                      5.
+                    </p>
+
+                    <div class="pathway">
+                      <div class="path-card">
+                        <div class="path-label">PREREQUISITE · MODULES 1–5</div>
+
+                        <h3>Complete Grand Master Foundation</h3>
+
+                        <p>
+                          Candidates must complete Modules 1, 2, 3, 4 and 5,
+                          mastering the preceding Gann, Vedic Astrology,
+                          Astronomy, Numerology and advanced Price-Time
+                          frameworks.
+                        </p>
+
+                        <span class="path-tag"> Mandatory Completion </span>
+                      </div>
+
+                      <div class="path-card active">
+                        <div class="path-label">FINAL TIER · MODULE 6</div>
+
+                        <h3>The Grand Master Macro-Cipher™</h3>
+
+                        <p>
+                          Integrate the complete knowledge base through sector
+                          rotation, Death Cycle analysis, Gann's 264 intraday
+                          principles and global macro-event forecasting.
+                        </p>
+
+                        <span class="path-tag"> Grand Master Capstone </span>
+                      </div>
+                    </div>
+
+                    <p class="section-description" style="margin-top: 20px">
+                      <strong>Mandatory Admission Prerequisite:</strong>
+
+                      Prior completion of Modules 1 through 5 is strictly
+                      required before enrolling in Module 6.
+
+                      <br /><br />
+
+                      This program is exclusively designed for Grand Master
+                      candidates who have completed the preceding curriculum.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 04 GLOBAL MARKETS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">04</span>
+                    <span class="dropdown-title">
+                      One Universal System – Four Global Markets
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Global Macro-to-Micro Market Intelligence
+                    </h2>
+
+                    <p class="section-description">
+                      Apply a broader market-analysis perspective across
+                      international asset classes, connecting sector leadership,
+                      benchmark movements, commodity cycles and global currency
+                      trends.
+                    </p>
+
+                    <div class="market-grid">
+                      <div class="market-card">
+                        <div>
+                          <h3>Global Equities & Blue-Chip Stocks</h3>
+                          <p>
+                            Leading stocks across Indian NSE/BSE, US, European
+                            and Asian exchanges, including Infosys, Tata Power,
+                            AdaniPort, BajajFinserv and KotakBank.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="market-card">
+                        <div>
+                          <h3>Sectoral & World Indices</h3>
+                          <p>
+                            Nifty, BankNifty, Dow Jones, Nasdaq, S&P 500, FTSE,
+                            DAX, Nikkei and international sectoral benchmarks.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="market-card">
+                        <div>
+                          <h3>Strategic Commodities</h3>
+                          <p>
+                            Gold, Silver, Crude Oil, Copper, Natural Gas,
+                            agricultural commodities and other major
+                            international contracts.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="market-card">
+                        <div>
+                          <h3>International Forex</h3>
+                          <p>
+                            Major, Minor and Cross currency pairs across active
+                            international foreign exchange sessions.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 05 COMPLETE CURRICULUM -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">05</span>
+                    <span class="dropdown-title">
+                      Complete Curriculum – 7 Confidential Chapters
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      The Grand Master Macro-Cipher™
+                    </h2>
+
+                    <p class="section-description">
+                      A progressive three-phase curriculum covering the unified
+                      mathematical architecture of global markets, institutional
+                      sector rotation, capital-protection analysis and global
+                      macro-event forecasting.
+                    </p>
+
+                    <div class="session-list">
+                      <!-- PHASE I -->
+                      <div style="padding: 12px 4px 5px">
+                        <div class="path-label">
+                          PHASE I · UNIFIED ARCHITECTURE
+                        </div>
+
+                        <h3 class="section-heading" style="font-size: 21px">
+                          The Unified Architecture & Cross-Market Laws
+                        </h3>
+
+                        <p class="section-description">
+                          Explore the combined principles of Numerology,
+                          Astronomy and Astrology, the hidden Master Index
+                          Cipher and the cross-market application of Eternal
+                          Vedic Sutras.
+                        </p>
+                      </div>
+
+                      <!-- CHAPTER 01 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">01</span>
+
+                          <span class="session-title">
+                            The Grand Tri-Science Convergence – How Numerology,
+                            Astronomy & Astrology Govern Financial Markets
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Step back and explore the complete master blueprint
+                          connecting Numerology, Astronomy and Astrology with
+                          financial market behaviour.
+
+                          <br /><br />
+
+                          Understand the deeper cause-and-effect architecture
+                          through which these three disciplines are studied in
+                          relation to mass market psychology, capital flows and
+                          decisive turning points across global financial
+                          markets.
+                        </div>
+                      </details>
+
+                      <!-- CHAPTER 02 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">02</span>
+
+                          <span class="session-title">
+                            The Master Index Cipher – Secret Correlation Between
+                            TTTTA Cycle Names, Associated Planets & Page Numbers
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Explore the concealed mathematical relationship
+                          connecting coded medium- and long-term cycle names,
+                          their associated planets and specific page numbers
+                          inside W.D. Gann's The Tunnel Thru the Air.
+
+                          <br /><br />
+
+                          Study how these relationships are interpreted for
+                          analysing potential Quarterly and Annual Top/Bottom
+                          Dates and Prices across Stocks, Indices, Commodities
+                          and Forex markets.
+                        </div>
+                      </details>
+
+                      <!-- CHAPTER 03 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">03</span>
+
+                          <span class="session-title">
+                            Eternal Vedic Sutras & Their Cross-Market Impact
+                            Across World Exchanges
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Expand beyond individual asset analysis and explore
+                          the broader international application of Eternal Vedic
+                          Sutras.
+
+                          <br /><br />
+
+                          Study how these frameworks are applied simultaneously
+                          across different global exchanges, including Stocks,
+                          Indices, Commodities and Forex.
+
+                          <br /><br />
+
+                          Understand the broader international market
+                          perspective through cross-market cycle analysis.
+                        </div>
+                      </details>
+
+                      <!-- PHASE II -->
+                      <div style="padding: 22px 4px 5px">
+                        <div class="path-label">
+                          PHASE II · SECTOR LEADERSHIP & WEALTH PROTECTION
+                        </div>
+
+                        <h3 class="section-heading" style="font-size: 21px">
+                          Sector Rotation, Capital Protection & Legendary
+                          Execution
+                        </h3>
+
+                        <p class="section-description">
+                          Explore institutional sector rotation, structural
+                          stock deterioration analysis and the historical
+                          intraday execution principles associated with W.D.
+                          Gann.
+                        </p>
+                      </div>
+
+                      <!-- CHAPTER 04 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">04</span>
+
+                          <span class="session-title">
+                            The Secret of Sector-Wise Market Forecasting Cycles
+                            (Institutional Rotation Edge)
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Money constantly moves between different sectors
+                          within financial markets.
+
+                          <br /><br />
+
+                          Explore specialised sector-wise forecasting cycles
+                          designed to study capital rotation and identify
+                          industries that may enter potential leadership or
+                          distribution phases.
+
+                          <br /><br />
+
+                          Understand the analytical frameworks used to evaluate
+                          changing sector momentum and broader market
+                          participation.
+                        </div>
+                      </details>
+
+                      <!-- CHAPTER 05 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">05</span>
+
+                          <span class="session-title">
+                            The "Death Cycle" Probability Detector – Spotting
+                            Structural Collapse in Any Stock or Contract
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Capital protection is an important component of
+                          long-term market analysis.
+
+                          <br /><br />
+
+                          Explore a specialised analytical framework designed to
+                          evaluate the Death Cycle probability of individual
+                          stocks and financial contracts.
+
+                          <br /><br />
+
+                          Study potential warning patterns associated with
+                          severe structural deterioration and changing asset
+                          conditions.
+
+                          <br /><br />
+
+                          Understand how this framework fits into a broader
+                          capital-protection and portfolio-risk analysis
+                          approach.
+                        </div>
+                      </details>
+
+                      <!-- CHAPTER 06 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">06</span>
+
+                          <span class="session-title">
+                            Cracking the Secret of W.D. Gann's 264 Profitable
+                            Intraday Trades
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Explore one of the most famous historical achievements
+                          associated with W.D. Gann: his documented sequence of
+                          264 profitable intraday trades.
+
+                          <br /><br />
+
+                          Go behind the historical account to examine the
+                          specialised intraday timing and execution principles
+                          associated with this achievement.
+
+                          <br /><br />
+
+                          Study the mathematical and timing concepts and their
+                          application to structured intraday market analysis.
+                        </div>
+                      </details>
+
+                      <!-- PHASE III -->
+                      <div style="padding: 22px 4px 5px">
+                        <div class="path-label">
+                          PHASE III · GLOBAL MACRO & BLACK-SWAN FORESIGHT
+                        </div>
+
+                        <h3 class="section-heading" style="font-size: 21px">
+                          Global Macro-Event Intelligence
+                        </h3>
+
+                        <p class="section-description">
+                          Explore the relationship between major natural and
+                          geopolitical developments and potential volatility
+                          across international financial markets.
+                        </p>
+                      </div>
+
+                      <!-- CHAPTER 07 -->
+                      <details class="session-item">
+                        <summary class="session-summary">
+                          <span class="session-number">07</span>
+
+                          <span class="session-title">
+                            Mundane Macro-Prophecies – Anticipating Natural
+                            Disasters, Floods & Geopolitical Wars
+                          </span>
+
+                          <span class="session-arrow">
+                            <i class="fa-solid fa-chevron-down"></i>
+                          </span>
+                        </summary>
+
+                        <div class="session-description">
+                          Major natural calamities, devastating floods and
+                          geopolitical conflicts can create significant
+                          volatility across international financial markets.
+
+                          <br /><br />
+
+                          Explore ancient mundane forecasting methodologies
+                          designed to study potential high-risk global periods
+                          associated with natural disasters, floods and
+                          geopolitical wars.
+
+                          <br /><br />
+
+                          Examine their possible implications for global
+                          equities, currencies, crude oil, gold and other major
+                          financial instruments.
+
+                          <br /><br />
+
+                          Develop a broader macro-awareness framework for
+                          studying global developments and potential market
+                          volatility.
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 06 PROGRAM ESSENTIALS -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">06</span>
+                    <span class="dropdown-title">
+                      Program Essentials & Trading Horizons
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      From Chart-Level Trading to 360° Market Strategy
+                    </h2>
+
+                    <div class="highlight-grid">
+                      <div class="highlight-card">
+                        <h3>264-Trade Intraday Principles</h3>
+                        <p>
+                          Explore historical Gann intraday timing and execution
+                          methodologies for structured market analysis.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Sector Rotation Analysis</h3>
+                        <p>
+                          Study sector-wise forecasting cycles and potential
+                          institutional capital rotation across industries.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Capital Protection Framework</h3>
+                        <p>
+                          Explore Death Cycle probability analysis and potential
+                          structural deterioration in stocks and contracts.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Quarterly & Annual Market Cycles</h3>
+                        <p>
+                          Study the Master Index Cipher, TTTTA cycle names,
+                          planetary relationships and page-number codes.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Cross-Market Vedic Analysis</h3>
+                        <p>
+                          Explore Eternal Vedic Sutras across global stocks,
+                          indices, commodities and international currencies.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Global Macro-Event Forecasting</h3>
+                        <p>
+                          Study mundane forecasting concepts associated with
+                          natural disasters, floods and geopolitical
+                          developments.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div style="margin-top: 22px">
+                      <p class="section-description">
+                        <strong>Who Should Enrol?</strong>
+
+                        <br />
+
+                        Visionary traders, portfolio investors, risk-conscious
+                        wealth builders, Futures & Options specialists and
+                        serious market researchers worldwide.
+
+                        <br /><br />
+
+                        <strong>Prerequisites:</strong>
+
+                        Completion of Modules 1 through 5 is compulsory. No
+                        additional prior Astrology or Astronomy background is
+                        required beyond the prescribed curriculum prerequisites.
+                      </p>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 07 MENTORSHIP & SUPPORT -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">07</span>
+                    <span class="dropdown-title">
+                      Private Mentorship, 3-Month Support & NDA Protocol
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">
+                      Exclusive Grand Master Mentorship & Dedicated Support
+                    </h2>
+
+                    <p class="section-description">
+                      Module 6 represents the final and most comprehensive stage
+                      of the Grand Master curriculum, bringing together every
+                      major mathematical, numerological, Vedic, astronomical and
+                      price-time discipline mastered across Modules 1 through 5.
+
+                      <br /><br />
+
+                      Every session is delivered strictly through private
+                      one-on-one coaching, available through online live
+                      interactive training or in-person offline mentorship.
+
+                      <br /><br />
+
+                      The program includes 10 intensive sessions, approximately
+                      one hour each, covering all seven confidential chapters
+                      across the three capstone phases.
+
+                      <br /><br />
+
+                      Following course completion, participants receive 3 months
+                      of dedicated backend support for:
+
+                      <br /><br />
+
+                      • Macro-cycle alignment.
+
+                      <br />
+
+                      • Sector-rotation validation.
+
+                      <br />
+
+                      • Death Cycle analytical audits.
+
+                      <br />
+
+                      • 264-trade intraday execution principles.
+
+                      <br /><br />
+
+                      A mandatory Non-Disclosure Agreement (NDA) must be signed
+                      before training begins to safeguard the Master Index
+                      Ciphers, Death Cycle formulas, proprietary intraday
+                      principles and 19+ years of research.
+                    </p>
+
+                    <div class="mentor-box" style="margin-top: 20px">
+                      <div>
+                        <h3>Dr. Ashwin AM</h3>
+
+                        <p>
+                          Honorary Doctorate in Financial Astrology. W.D. Gann
+                          Analyst with 19+ years of mathematical and celestial
+                          market research. SEBI-registered market experience
+                          since 2007.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="highlight-grid" style="margin-top: 18px">
+                      <div class="highlight-card">
+                        <h3>10 Intensive Sessions</h3>
+                        <p>Approximately one hour per session.</p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Private 1-on-1 Coaching</h3>
+                        <p>
+                          Online live interactive or in-person offline format.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>3 Months Backend Support</h3>
+                        <p>Dedicated support after program completion.</p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Mandatory NDA</h3>
+                        <p>
+                          Strict confidentiality and intellectual property
+                          protection.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 08 MENTOR PROFILE -->
+                <details class="content-dropdown">
+                  <summary>
+                    <span class="dropdown-number">08</span>
+                    <span class="dropdown-title">
+                      Meet Your Global Mentor & Researcher
+                    </span>
+                    <span class="dropdown-arrow">
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                  </summary>
+
+                  <div class="dropdown-body">
+                    <h2 class="section-heading">Dr. Ashwin AM</h2>
+
+                    <p class="section-description">
+                      Dr. Ashwin AM is a Financial Astrology researcher, W.D.
+                      Gann Analyst and Market Researcher with over 19 years of
+                      dedicated research into the mathematical, numerological,
+                      Vedic astrological and astronomical principles associated
+                      with global financial markets.
+
+                      <br /><br />
+
+                      His research combines real-world financial market
+                      experience as a SEBI-registered market participant since
+                      2007 with independent research into classical Vedic
+                      treatises and W.D. Gann's literary works, including The
+                      Tunnel Thru the Air.
+
+                      <br /><br />
+
+                      His research focuses on translating complex historical and
+                      mathematical concepts into structured analytical
+                      frameworks for traders and investors across global
+                      markets.
+                    </p>
+
+                    <h3
+                      class="section-heading"
+                      style="font-size: 21px; margin-top: 25px"
+                    >
+                      Distinguished Credentials & Global Recognition
+                    </h3>
+
+                    <div class="highlight-grid" style="margin-top: 18px">
+                      <div class="highlight-card">
+                        <h3>Academic Recognition</h3>
+                        <p>
+                          Honorary Doctorate in Financial Astrology in
+                          recognition of contributions to celestial and
+                          mathematical market research.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>19+ Years of Research</h3>
+                        <p>
+                          Dedicated research bridging W.D. Gann Time-Price
+                          Cycles, Vedic Financial Astrology, Astronomy and
+                          Numerology.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>Market Experience</h3>
+                        <p>
+                          SEBI-registered market experience since 2007, as
+                          stated in the program profile.
+                        </p>
+                      </div>
+
+                      <div class="highlight-card">
+                        <h3>500+ Global News Features</h3>
+                        <p>
+                          Featured across more than 500 international news
+                          outlets in over 50 countries, according to the program
+                          profile.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- FOOTER NOTE -->
+              <div class="mentor-note">
+                <strong>
+                  Private 1-on-1 Grand Master Mentorship by Dr. Ashwin AM
+                </strong>
+
+                <br />
+
+                Direct Enrollment / WhatsApp: +91 6354156551
+
+                <br /><br />
+
+                <strong>Mandatory Eligibility:</strong>
+
+                Prior completion of Modules 1, 2, 3, 4 and 5 is strictly
+                required before commencing Module 6.
+
+                <br /><br />
+
+                <strong>Program Support:</strong>
+
+                3 Months Dedicated Backend Support Following Course Completion.
+
+                <br /><br />
+
+                <strong>Confidentiality & Intellectual Property:</strong>
+
+                A mandatory Non-Disclosure Agreement (NDA) must be executed
+                before training begins. All proprietary formulas, research and
+                curriculum materials remain confidential for enrolled learners
+                only.
+
+                <br /><br />
+
+                <strong>Educational & Risk Disclaimer:</strong>
+
+                This program is intended strictly for structured financial
+                education, independent research and analytical skill
+                development. Trading and investing in Stocks, Indices,
+                Commodities, Derivatives and Forex involve inherent market
+                risks. Historical cycle accuracy does not guarantee future
+                financial returns.
+              </div>
+            </section>
+          </main>
+
+          <!-- RIGHT COURSE SIDEBAR -->
+          <aside class="course-right">
+            <div class="course-card">
+              <!-- COURSE IMAGE -->
+              <div class="course-image-wrapper">
+                <img
+                  class="course-image"
+                  src="https://images.unsplash.com/photo-1634704784915-aacf363b021f?w=600&auto=format&fit=crop&q=60"
+                  alt="The Grand Master Macro-Cipher Advanced Program"
+                />
+
+                <div class="course-image-label">
+                  Module 6 · Grand Master Macro-Cipher
+                </div>
+              </div>
+
+              <div class="card-content">
+                <div class="card-kicker">Exclusive Grand Master Mentorship</div>
+
+                <h2 class="card-title">Course Investment</h2>
+
+                <div class="price-label">One-Time Tuition Fee</div>
+
+                <div class="course-price">$9,599 <span>USD</span></div>
+
+                <div class="price-note">
+                  Private 1-on-1 Grand Master Training
+                </div>
+
+                <div class="card-divider"></div>
+
+                <!-- CURRICULUM -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <span class="detail-label">Curriculum</span>
+                  </div>
+                  <span class="detail-value">7 Chapters</span>
+                </div>
+
+                <!-- SESSIONS -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-regular fa-calendar-check"></i>
+                    </span>
+                    <span class="detail-label">Training Sessions</span>
+                  </div>
+                  <span class="detail-value">10 Sessions</span>
+                </div>
+
+                <!-- DURATION -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-regular fa-clock"></i>
+                    </span>
+                    <span class="detail-label">Session Duration</span>
+                  </div>
+                  <span class="detail-value">Approx. 1 Hour</span>
+                </div>
+
+                <!-- MENTORSHIP -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-user-tie"></i>
+                    </span>
+                    <span class="detail-label">Mentorship</span>
+                  </div>
+                  <span class="detail-value">Private 1-on-1</span>
+                </div>
+
+                <!-- TRAINING MODE -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-laptop"></i>
+                    </span>
+                    <span class="detail-label">Training Mode</span>
+                  </div>
+                  <span class="detail-value">Online / Offline</span>
+                </div>
+
+                <!-- SUPPORT -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-headset"></i>
+                    </span>
+                    <span class="detail-label">Backend Support</span>
+                  </div>
+                  <span class="detail-value">3 Months</span>
+                </div>
+
+                <!-- NDA -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <span class="detail-label">Confidentiality</span>
+                  </div>
+                  <span class="detail-value">NDA Required</span>
+                </div>
+
+                <!-- ELIGIBILITY -->
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <span class="detail-icon">
+                      <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span class="detail-label">Eligibility</span>
+                  </div>
+                  <span class="detail-value">Modules 1–5</span>
+                </div>
+
+                <!-- ENQUIRY BUTTON -->
+                <a
+                  href="https://wa.me/916354156551?text=I%20am%20interested%20in%20Module%206%20-%20The%20Grand%20Master%20Macro-Cipher"
+                  class="course-button"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="button-text"> ENQUIRE ABOUT MODULE 6 </span>
+
+                  <i class="fa-solid fa-arrow-right button-icon"></i>
+                </a>
+
+                <div class="card-footer">
+                  Mandatory eligibility verification applies. Contact the
+                  program team for enrollment details, upcoming schedules and
+                  NDA documentation.
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+
+<!-- --- Footer ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Footer — WD Gyan</title>
+    <style>
+      /* ==========================
+       GLOBAL RESET / BASE
+    ========================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* ==========================
+       FOOTER MAIN
+    ========================== */
+      .site-footer {
+        width: 100%;
+        background: #000;
+        color: #f1f3f5;
+        overflow: hidden;
+        margin-top: auto;
+      }
+
+      /* Full Width Banner */
+      .footer-banner {
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+      }
+
+      .footer-banner img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* Footer Container — max-width: 1200px */
+      .footer-container {
+        max-width: 1200px;
+        width: calc(100% - 80px);
+        margin: 0 auto;
+        padding: 60px 0 40px;
+
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.2fr;
+        column-gap: 50px;
+      }
+
+      /* Brand Section */
+      .footer-brand {
+        max-width: 480px;
+      }
+
+      .footer-logo {
+        display: inline-block;
+        margin-bottom: 24px;
+      }
+
+      .footer-logo img {
+        width: 265px;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      .footer-brand p {
+        max-width: 480px;
+        margin: 0 0 24px;
+        color: #e0e3e6;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.65;
+        letter-spacing: -0.2px;
+      }
+
+      /* Social Icons */
+      .footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 10px;
+      }
+
+      .footer-socials a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #e0e3e6;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease,
+          transform 0.3s ease;
+        text-decoration: none;
+      }
+
+      .footer-socials a:hover {
+        background: #ffffff;
+        color: #000;
+        transform: translateY(-2px);
+      }
+
+      .footer-socials svg {
+        width: 17px;
+        height: 17px;
+        fill: currentColor;
+        display: block;
+      }
+
+      /* Footer Columns */
+      .footer-column h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #f1f3f5;
+        margin: 3px 0 24px;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 13px;
+      }
+
+      .footer-column ul li a {
+        text-decoration: none;
+        color: #b8bdc2;
+        font-size: 14px;
+        font-weight: 400;
+        transition: color 0.3s ease;
+      }
+
+      .footer-column ul li a:hover {
+        color: #ffffff;
+      }
+
+      /* Bottom Bar */
+      .footer-bottom {
+        max-width: 1200px;
+        width: calc(100% - 80px);
+        margin: 0 auto;
+        padding: 18px 0 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        color: #999;
+        font-size: 12px;
+      }
+
+      .footer-bottom a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.3s ease;
+      }
+
+      .footer-bottom a:hover {
+        opacity: 0.65;
+      }
+
+      /* ==========================
+       RESPONSIVE
+    ========================== */
+
+      @media (max-width: 1000px) {
+        .footer-container {
+          max-width: 100%;
+          grid-template-columns: 1.5fr 1fr 1fr;
+          gap: 40px;
+          padding: 40px 0 30px;
+        }
+
+        .footer-brand {
+          grid-column: 1 / -1;
+          max-width: 600px;
+          margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer-banner {
+          height: 100px;
+        }
+
+        .footer-container {
+          width: calc(100% - 40px);
+          padding: 35px 0 25px;
+          grid-template-columns: 1fr 1fr;
+          gap: 35px 25px;
+        }
+
+        .footer-brand {
+          grid-column: 1 / -1;
+          margin-bottom: 5px;
+        }
+
+        .footer-logo img {
+          width: 125px;
+        }
+
+        .footer-brand p {
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .footer-column h3 {
+          font-size: 14px;
+          margin-bottom: 16px;
+        }
+
+        .footer-column ul li {
+          margin-bottom: 11px;
+        }
+
+        .footer-column ul li a {
+          font-size: 13px;
+        }
+
+        .footer-bottom {
+          width: calc(100% - 40px);
+          justify-content: flex-start;
+          padding: 16px 0 20px;
+        }
+
+        .footer-bottom p {
+          font-size: 11px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .footer-brand {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==========================
+       FOOTER
+  ========================== -->
+    <footer class="site-footer">
+      <!-- Full Width Top Image -->
+      <!-- <div class="footer-banner">
+        <img src="Photos/bottom-bg.png" alt="Footer Banner" />
+      </div> -->
+
+      <!-- Main footer content, max 1200px -->
+      <div class="footer-container">
+        <!-- Column 1: Logo, Description & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="Photos/logo.png" alt="WD Gann Logo" />
+          </a>
+
+          <p>
+            Mysterious famous wheat trade is decoded and is covered in our crash
+            course modules.
+          </p>
+
+          <!-- Follow Me + Social Icons -->
+          <div class="footer-socials" aria-label="Follow Me">
+            <!-- Facebook -->
+            <a
+              href="https://www.facebook.com/financialastroacademy/"
+              aria-label="Facebook"
+              title="Facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.02H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"
+                />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a
+              href="#"
+              aria-label="YouTube"
+              title="YouTube"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"
+                />
+              </svg>
+            </a>
+            <!-- X (Twitter) -->
+            <a
+              href="#"
+              aria-label="X (Twitter)"
+              title="X"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.22-6.82-5.97 6.82H1.66l7.73-8.83L1.23 2.25h6.83l4.71 6.23 5.47-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z"
+                />
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a
+              href="https://wa.me/6354156551"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.5a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.19 4.23-9.41 9.42-9.41a9.36 9.36 0 0 1 6.65 2.76 9.36 9.36 0 0 1 2.76 6.66c0 5.19-4.23 9.42-9.42 9.42zm8.01-17.43A11.32 11.32 0 0 0 12.05.75C5.82.75.75 5.82.75 12.05c0 1.99.52 3.93 1.51 5.65L.65 23.25l5.68-1.49a11.3 11.3 0 0 0 5.72 1.55h.01c6.23 0 11.3-5.07 11.3-11.3 0-3.02-1.18-5.86-3.3-7.99z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#Service">Modules</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="democall.html">Demo Call</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Courses -->
+        <div class="footer-column">
+          <h3>Courses</h3>
+          <ul>
+            <li><a href="Module1.html">W.D. Gann Intraday Mastery™</a></li>
+            <li>
+              <a href="Module2.html">The Gann Precision Architecture™</a>
+            </li>
+            <li>
+              <a href="Module3.html">The Celestial Decoder™</a>
+            </li>
+            <li>
+              <a href="Module4.html">The Astronomical Alpha Vault™</a>
+            </li>
+            <li>
+              <a href="Module5.html">The Precision Price-Time Accelerator™</a>
+            </li>
+            <li>
+              <a href="Module6.html">The Grand Master Macro-Cipher™</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: copyright left, credit right -->
+      <div class="footer-bottom">
+        <p>© 2026 WD Gann - All rights reserved.</p>
+        <p>
+          Developed &amp; Designed by
+          <a
+            href="https://skilled-va.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Skilled VA
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astrology Trading</title>
+    <link rel="icon" type="image/png" href="Photos/logo3.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #070707;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+        touch-action: none;
+      }
+
+      /* ============================================================
+         HEADER WRAPPER
+         ============================================================ */
+      .premium-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        transition:
+          top 0.4s ease,
+          padding 0.4s ease;
+      }
+
+      /* ============================================================
+         NAVBAR
+         - default: full width, no rounding
+         - scrolled: rounded pill, centered, max-width
+         ============================================================ */
+      .navbar {
+        width: 100%;
+        max-width: 100%;
+        min-height: 72px;
+        padding: 7px 55px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        background: rgb(8 8 8 / 88%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        position: relative;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        transition:
+          max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+          min-height 0.4s ease,
+          padding 0.4s ease,
+          background 0.4s ease,
+          border-color 0.4s ease,
+          border-radius 0.45s ease,
+          box-shadow 0.4s ease,
+          margin 0.4s ease;
+      }
+
+      /* BRAND — larger logo, clipped so it doesn't stretch the bar */
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        overflow: visible;
+        transition:
+          opacity 0.25s ease,
+          transform 0.4s ease;
+      }
+
+      .brand img {
+        height: 73px;
+        width: auto;
+        max-width: 240px;
+        display: block;
+        object-fit: contain;
+        border-radius: 8px;
+        transition: height 0.3s ease;
+        /* pull logo up/down without adding layout height */
+        margin: -11px 0;
+      }
+
+      /* ============================================================
+         NAV LINKS
+         ============================================================ */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        list-style: none;
+        transition: gap 0.4s ease;
+      }
+
+      .nav-links > li {
+        position: relative;
+      }
+
+      .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: left;
+        gap: 6px;
+        color: #dedee3;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 9px 17px;
+        border-radius: 10px;
+        transition:
+          color 0.3s ease,
+          background 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .nav-links a.active {
+        color: #fff;
+        background: #303030;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+        background: #232323;
+      }
+
+      .dropdown-trigger i {
+        font-size: 11px;
+        transition: transform 0.3s ease;
+      }
+
+      .dropdown.open .dropdown-trigger i {
+        transform: rotate(180deg);
+      }
+
+      /* ============================================================
+         CTA
+         ============================================================ */
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #f1f1f1;
+        background: linear-gradient(90deg, #f9a42fe3, #f77735de);
+        border: 1px solid rgba(202, 151, 83, 0.65);
+        border-radius: 50px;
+        padding: 13px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow:
+          inset 0 0 12px rgba(204, 150, 75, 0.08),
+          0 0 18px rgba(204, 150, 75, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .nav-cta:hover {
+        background: linear-gradient(90deg, #f9a42f, #f77735);
+        color: #080808;
+        box-shadow: 0 0 25px rgba(204, 150, 75, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .nav-cta i {
+        font-size: 16px;
+      }
+
+      /* ============================================================
+         SCROLLED STATE -> rounded pill (same as original)
+         ============================================================ */
+      .premium-header.scrolled {
+        top: 14px;
+        padding: 0 22px;
+      }
+
+      .premium-header.scrolled .navbar {
+        max-width: max-content;
+        min-height: 50px;
+        padding: 0px 22px;
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 10px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      }
+
+      .premium-header.scrolled .brand {
+        display: none;
+      }
+
+      .premium-header.scrolled .nav-cta {
+        display: none;
+      }
+
+      .premium-header.scrolled .navbar {
+        justify-content: center;
+      }
+
+      .premium-header.scrolled .nav-links {
+        gap: 4px;
+      }
+
+      .premium-header.scrolled .nav-links a {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      /* ============================================================
+         MOBILE TOGGLE
+         ============================================================ */
+      .menu-toggle {
+        display: none;
+        width: 43px;
+        height: 43px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        background: #151515;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 10001;
+      }
+
+      /* ============================================================
+         MEGA DROPDOWN (desktop)
+         ============================================================ */
+      .mega-dropdown {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        width: 780px;
+        max-width: calc(100vw - 60px);
+        background: #0d0d0d;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s ease,
+          visibility 0.28s ease;
+        z-index: 10002;
+        overflow: hidden;
+      }
+
+      .dropdown.open .mega-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .mega-inner {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 0;
+      }
+
+      /* LEFT: module list */
+      .mega-list {
+        list-style: none;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mega-list li {
+        list-style: none;
+      }
+
+      .module-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 14px;
+        text-decoration: none;
+        text-align: left;
+        transition:
+          background 0.22s ease,
+          transform 0.22s ease;
+        border: 1px solid transparent;
+      }
+
+      .module-item:hover,
+      .module-item.is-hovered {
+        background: #171717;
+        border-color: rgba(247, 164, 75, 0.18);
+        transform: translateX(3px);
+      }
+
+      .module-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .module-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #7c7c85;
+      }
+
+      .module-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #e9e9ee;
+      }
+
+      .module-item:hover .module-title,
+      .module-item.is-hovered .module-title {
+        color: #fff;
+      }
+
+      /* RIGHT: preview image */
+      .mega-preview {
+        position: relative;
+        background: #111;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        min-height: 340px;
+      }
+
+      .preview-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.08);
+        transition:
+          opacity 0.5s ease,
+          transform 0.7s ease;
+        filter: brightness(0.85) saturate(1.05);
+      }
+
+      .preview-img.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .mega-preview::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(13, 13, 13, 0.85) 0%,
+          rgba(13, 13, 13, 0.15) 45%,
+          rgba(13, 13, 13, 0.05) 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .preview-caption {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        right: 20px;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .preview-caption .caption-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #f7a44b;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(247, 164, 75, 0.45);
+        padding: 4px 10px;
+        border-radius: 100px;
+        margin-bottom: 8px;
+        backdrop-filter: blur(6px);
+      }
+
+      .preview-caption h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.3;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+        max-width: 260px;
+      }
+
+      /* ============================================================
+         RESPONSIVE
+         ============================================================ */
+      @media (max-width: 1150px) {
+        .navbar {
+          padding: 10px 24px;
+          gap: 12px;
+        }
+
+        .brand img {
+          height: 56px;
+          margin: -8px 0;
+        }
+
+        .nav-links {
+          gap: 2px;
+        }
+
+        .nav-links a {
+          padding: 12px 12px;
+          font-size: 13px;
+        }
+
+        .nav-cta {
+          padding: 12px 16px;
+          font-size: 13px;
+        }
+
+        .premium-header.scrolled .navbar {
+          max-width: 880px;
+        }
+
+        .mega-dropdown {
+          width: 720px;
+        }
+
+        .mega-inner {
+          grid-template-columns: 1fr 290px;
+        }
+      }
+
+      /* TABLET & MOBILE */
+      @media (max-width: 850px) {
+        .premium-header {
+          top: 0;
+          padding: 0;
+        }
+
+        .navbar {
+          min-height: 66px;
+          padding: 0 18px;
+          justify-content: space-between;
+          border-radius: 0;
+        }
+
+        .brand img {
+          height: 54px;
+          margin: -8px 0;
+        }
+
+        .menu-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-left: auto;
+        }
+
+        /* Mobile nav panel */
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          left: 0;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 5px;
+          padding: 15px;
+          background: #080808;
+          border: 1px solid rgba(255, 255, 255, 0.13);
+          border-radius: 22px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(-10px);
+          transition: all 0.3s ease;
+          z-index: 10000;
+          max-height: calc(100vh - 120px);
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+
+        .nav-links > li {
+          width: 100%;
+        }
+
+        .nav-links a {
+          width: 100%;
+          justify-content: flex-start;
+          padding: 15px 18px;
+          font-size: 14px;
+        }
+
+        .nav-links a.active {
+          background: #292929;
+        }
+
+        .dropdown-trigger {
+          justify-content: space-between !important;
+        }
+
+        .dropdown-trigger i {
+          margin-left: auto;
+        }
+
+        /* Mobile: mega dropdown becomes inline list */
+        .mega-dropdown {
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: none;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          border-radius: 0;
+          display: none;
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transition: none;
+          overflow: visible;
+        }
+
+        .dropdown.open .mega-dropdown {
+          display: block;
+          transform: none;
+        }
+
+        .mega-inner {
+          display: block;
+        }
+
+        .mega-list {
+          padding: 4px 0 0 6px;
+          gap: 4px;
+        }
+
+        .module-item {
+          padding: 11px 14px;
+          background: #141414;
+          border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .module-item:hover,
+        .module-item.is-hovered {
+          transform: none;
+        }
+
+        .module-title {
+          font-size: 12.5px;
+        }
+
+        .module-label {
+          font-size: 9px;
+        }
+
+        .mega-preview {
+          display: none;
+        }
+
+        .nav-links .mobile-cta {
+          display: flex;
+          justify-content: center;
+          margin-top: 10px;
+          padding: 14px;
+          color: #e8b66c;
+          background: rgba(185, 125, 50, 0.17);
+          border: 1px solid rgba(202, 151, 83, 0.55);
+        }
+
+        .nav-links .mobile-cta:hover {
+          background: #c18b4a;
+          color: #000;
+        }
+
+        .desktop-cta {
+          display: none;
+        }
+
+        /* Mobile scrolled -> rounded pill */
+        .premium-header.scrolled {
+          top: 10px;
+          padding: 0 14px;
+        }
+
+        .premium-header.scrolled .navbar {
+          max-width: 650px;
+          min-height: 60px;
+          justify-content: space-between;
+          padding: 0 18px;
+          border-radius: 100px;
+          border: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .premium-header.scrolled .brand {
+          display: flex;
+        }
+
+        .premium-header.scrolled .brand img {
+          height: 46px;
+          margin: -8px 0;
+        }
+
+        .premium-header.scrolled .menu-toggle {
+          display: flex;
+        }
+
+        .premium-header.scrolled .nav-links {
+          display: flex;
+        }
+      }
+
+      @media (min-width: 851px) {
+        .mobile-cta {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .navbar {
+          padding: 0 14px;
+        }
+
+        .premium-header.scrolled {
+          padding: 0 10px;
+        }
+
+        .brand img {
+          height: 48px;
+          margin: -6px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ PREMIUM HEADER ============ -->
+    <header class="premium-header" id="premiumHeader">
+      <div class="navbar">
+        <!-- BRAND -->
+        <a href="index.html" class="brand" aria-label="Home">
+          <img src="Photos//logo2.png" alt="Astro Trading Logo" />
+        </a>
+
+        <!-- NAVIGATION -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+
+          <!-- ============ MODULES DROPDOWN ============ -->
+          <li class="dropdown" id="modulesDropdown">
+            <a
+              href="#modules"
+              class="dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Modules
+              <i class="fa-solid fa-chevron-down"></i>
+            </a>
+
+            <div class="mega-dropdown" role="menu" aria-label="Modules menu">
+              <div class="mega-inner">
+                <!-- LEFT : module list -->
+                <ul class="mega-list">
+                  <li>
+                    <a
+                      href="Module1.html"
+                      class="module-item"
+                      data-module="1"
+                      data-title="W.D. Gann Fast-Track Intraday Foundation Program™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 1</span>
+                        <span class="module-title"
+                          >W.D. Gann Fast-Track Intraday Foundation
+                          Program™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module2.html"
+                      class="module-item"
+                      data-module="2"
+                      data-title="The Gann Precision Architecture™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 2</span>
+                        <span class="module-title"
+                          >The Gann Precision Architecture™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module3.html"
+                      class="module-item"
+                      data-module="3"
+                      data-title="The Celestial Decoder™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 3</span>
+                        <span class="module-title">The Celestial Decoder™</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module4.html"
+                      class="module-item"
+                      data-module="4"
+                      data-title="The Astronomical Alpha Vault™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 4</span>
+                        <span class="module-title"
+                          >The Astronomical Alpha Vault™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module5.html"
+                      class="module-item"
+                      data-module="5"
+                      data-title="The Precision Price-Time Accelerator™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 5</span>
+                        <span class="module-title"
+                          >The Precision Price-Time Accelerator™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="Module6.html"
+                      class="module-item"
+                      data-module="6"
+                      data-title="The Grand Master Macro-Cipher™"
+                      role="menuitem"
+                    >
+                      <span class="module-info">
+                        <span class="module-label">Module 6</span>
+                        <span class="module-title"
+                          >The Grand Master Macro-Cipher™</span
+                        >
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+
+                <!-- RIGHT : image preview -->
+                <div class="mega-preview">
+                  <img
+                    class="preview-img active"
+                    data-module="1"
+                    src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 1 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="2"
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 2 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="3"
+                    src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 3 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="4"
+                    src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 4 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="5"
+                    src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 5 preview"
+                  />
+                  <img
+                    class="preview-img"
+                    data-module="6"
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=70"
+                    alt="Module 6 preview"
+                  />
+
+                  <div class="preview-caption">
+                    <span class="caption-tag" id="captionTag">Module 1</span>
+                    <h4 id="captionTitle">
+                      W.D. Gann Fast-Track Intraday Foundation Program™
+                    </h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="About.html">About Us</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+          <li>
+            <a href="democall.html" class="mobile-cta">
+              <i class="fa-solid fa-gift"></i>
+              Free Consultation
+            </a>
+          </li>
+        </ul>
+
+        <!-- DESKTOP CTA -->
+        <a href="democall.html" class="nav-cta desktop-cta">
+          <i class="fa-solid fa-gift"></i>
+          Free Consultation
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          type="button"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <script>
+      /* ==================================================
+         SCROLL ANIMATION
+         ================================================== */
+      const header = document.getElementById("premiumHeader");
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (window.scrollY > 60) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        },
+        { passive: true },
+      );
+
+      /* ==================================================
+         MOBILE MENU
+         ================================================== */
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function closeMenu() {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-expanded", "false");
+        closeDropdown();
+      }
+
+      menuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = navLinks.classList.toggle("open");
+        document.body.classList.toggle("menu-open", isOpen);
+        menuToggle.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        if (!isOpen) closeDropdown();
+      });
+
+      /* ==================================================
+         DROPDOWN
+         ================================================== */
+      const modulesDropdown = document.getElementById("modulesDropdown");
+      const dropdownTrigger =
+        modulesDropdown.querySelector(".dropdown-trigger");
+
+      function closeDropdown() {
+        modulesDropdown.classList.remove("open");
+        dropdownTrigger.setAttribute("aria-expanded", "false");
+      }
+
+      function openDropdown() {
+        modulesDropdown.classList.add("open");
+        dropdownTrigger.setAttribute("aria-expanded", "true");
+      }
+
+      dropdownTrigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (modulesDropdown.classList.contains("open")) {
+          closeDropdown();
+        } else {
+          openDropdown();
+        }
+      });
+
+      let hoverCloseTimeout;
+      modulesDropdown.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 850) {
+          clearTimeout(hoverCloseTimeout);
+          openDropdown();
+        }
+      });
+      modulesDropdown.addEventListener("mouseleave", () => {
+        if (window.innerWidth > 850) {
+          hoverCloseTimeout = setTimeout(closeDropdown, 180);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!modulesDropdown.contains(e.target)) closeDropdown();
+        if (!header.contains(e.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMenu();
+          closeDropdown();
+        }
+      });
+
+      /* ==================================================
+         HOVER IMAGE SWAPPER
+         ================================================== */
+      const moduleItems = document.querySelectorAll(".module-item");
+      const previewImages = document.querySelectorAll(".preview-img");
+      const captionTag = document.getElementById("captionTag");
+      const captionTitle = document.getElementById("captionTitle");
+
+      function setActiveModule(moduleNum) {
+        previewImages.forEach((img) => {
+          img.classList.toggle("active", img.dataset.module === moduleNum);
+        });
+
+        moduleItems.forEach((item) => {
+          item.classList.toggle(
+            "is-hovered",
+            item.dataset.module === moduleNum,
+          );
+        });
+
+        const activeItem = document.querySelector(
+          `.module-item[data-module="${moduleNum}"]`,
+        );
+        if (activeItem) {
+          captionTag.textContent = "Module " + moduleNum;
+          captionTitle.textContent = activeItem.dataset.title;
+        }
+      }
+
+      moduleItems.forEach((item) => {
+        item.addEventListener("mouseenter", () => {
+          setActiveModule(item.dataset.module);
+        });
+        item.addEventListener("focus", () => {
+          setActiveModule(item.dataset.module);
+        });
+        item.addEventListener("click", () => {
+          setActiveModule(item.dataset.module);
+          dropdownTrigger.classList.add("active");
+          document.querySelectorAll(".nav-links > li > a").forEach((a) => {
+            if (a !== dropdownTrigger) a.classList.remove("active");
+          });
+          closeDropdown();
+          closeMenu();
+        });
+      });
+
+      const observer = new MutationObserver(() => {
+        if (modulesDropdown.classList.contains("open")) {
+          setActiveModule("1");
+        }
+      });
+      observer.observe(modulesDropdown, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    </script>
+  </body>
+</html>
